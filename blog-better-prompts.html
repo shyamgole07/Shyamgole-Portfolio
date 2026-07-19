@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>How to Write a Better Prompt as a PM · Shyam Gole</title>
+<meta name="description" content="A practical framework for PMs to get sharper, more useful output from AI — structuring context, constraints, and desired format instead of one-line asks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a on" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="section board" style="padding-bottom:var(--s7);">
+  <div class="wrap">
+    <a class="spec" href="ai.html#blogs" style="text-decoration:none;">← BACK TO AI NOTES · BLOGS</a>
+    <div class="sheet reveal" style="max-width:820px;margin:var(--s5) auto 0;">
+      <span class="eyebrow">POST 01 · PROMPTING</span>
+      <h1 class="h2">How to Write a Better Prompt as a PM</h1>
+      <p class="spec" style="margin-top:10px;">BY SHYAM GOLE · 6 MIN READ</p>
+
+      <p class="measure mt5" style="color:var(--ink-2);">Most PMs I know use AI every day and are quietly disappointed by it. They type <i>"write a PRD for a reviews feature"</i>, get five pages of confident-sounding filler, and conclude the tool is overrated. The tool isn't the problem. The ask is. A one-line prompt gives the model nothing to work with — no product, no user, no constraints — so it fills the gaps with averages. Average in, average out.</p>
+
+      <h3 class="h3 mt6">The framework: four blocks, then iterate</h3>
+      <p class="measure mt2" style="color:var(--ink-2);">Every prompt I write as a PM has the same four blocks. It takes two extra minutes and changes the output completely.</p>
+      <ul style="margin:10px 0 0 18px;color:var(--ink-2);font-size:14.5px;">
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Context.</b> Who you are, what the product is, who the user is. <i>"I'm the PM of a marketing automation tool for small business owners in India — non-technical users who live on WhatsApp."</i> The model can't know your world unless you put it in the prompt.</li>
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Task.</b> One verb, one object, one job. "Draft the problem statement and user stories" beats "help me with the PRD". If you're asking for three things, write three prompts.</li>
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Constraints.</b> What to include, what to avoid, what "good" means. <i>"Assume the reader is an engineer who hasn't seen the research. No marketing language. Flag open questions instead of inventing answers."</i> Constraints are where hallucinations go to die.</li>
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Format.</b> The shape of the output — a table, a ranked list, a one-pager with named sections. If you don't specify a format, you get an essay. PMs rarely need essays.</li>
+        <li><b style="color:var(--ink);">Then iterate.</b> Treat the first output as a first draft from a smart intern: point at what's wrong, ask for a revision. The second pass is where the value is.</li>
+      </ul>
+
+      <div class="board mt6" style="border-radius:var(--r-card);padding:20px;overflow:hidden;">
+        <svg class="thread-svg" viewBox="0 0 640 300" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram: a one-line ask crossed out, versus a structured prompt built from context, task, constraints and format blocks, leading to a useful output">
+          <!-- the one-liner, crossed out -->
+          <g transform="rotate(-2 110 60)">
+            <rect x="30" y="35" width="180" height="50" rx="2" fill="#FFD9E1"/>
+            <text x="120" y="57" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#6B1E35">"write me a PRD"</text>
+            <text x="120" y="76" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1" fill="#6B1E35">THE ONE-LINE ASK</text>
+          </g>
+          <path d="M40 40 L 200 82 M200 40 L 40 82" stroke="#C43C3C" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="120" y="112" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#C43C3C">= average output</text>
+
+          <!-- the structured prompt stack -->
+          <g transform="rotate(1 120 220)">
+            <rect x="40" y="150" width="160" height="34" rx="2" fill="#FFF3A6"/>
+            <text x="120" y="172" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#4A3D00">CONTEXT — my product, my user</text>
+          </g>
+          <g transform="rotate(-1 120 200)">
+            <rect x="40" y="188" width="160" height="34" rx="2" fill="#CDEEDD"/>
+            <text x="120" y="210" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#0B4A33">TASK — one clear job</text>
+          </g>
+          <g transform="rotate(1 120 240)">
+            <rect x="40" y="226" width="160" height="34" rx="2" fill="#FFF3A6"/>
+            <text x="120" y="248" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#4A3D00">CONSTRAINTS — what good means</text>
+          </g>
+          <g transform="rotate(-1 120 280)">
+            <rect x="40" y="264" width="160" height="34" rx="2" fill="#CDEEDD"/>
+            <text x="120" y="286" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#0B4A33">FORMAT — the exact shape</text>
+          </g>
+
+          <!-- thread from stack to output -->
+          <path d="M208 225 C 300 210, 340 190, 420 180" fill="none" stroke="#C43C3C" stroke-width="2"/>
+          <circle cx="208" cy="225" r="5" fill="#C43C3C"/><circle cx="420" cy="180" r="5" fill="#C43C3C"/>
+
+          <!-- the output -->
+          <g transform="rotate(2 520 180)">
+            <rect x="428" y="140" width="180" height="80" rx="2" fill="#FFFFFF" stroke="#DEE4EB"/>
+            <text x="518" y="166" text-anchor="middle" font-family="Kalam,cursive" font-size="15" fill="#0B4A33">a draft you can</text>
+            <text x="518" y="188" text-anchor="middle" font-family="Kalam,cursive" font-size="15" fill="#0B4A33">actually ship from</text>
+            <text x="518" y="209" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1" fill="#8A93A0">+ ITERATE ×2</text>
+          </g>
+        </svg>
+        <p class="spec" style="margin-top:8px;">THE ANATOMY — four blocks in, one useful draft out. Iterate from there.</p>
+      </div>
+
+      <h3 class="h3 mt6">Before and after</h3>
+      <p class="measure mt2" style="color:var(--ink-2);"><b style="color:var(--ink);">Before:</b> <i>"Summarize these interview notes."</i> You get a polite paragraph that flattens everything interesting.</p>
+      <p class="measure mt2" style="color:var(--ink-2);"><b style="color:var(--ink);">After:</b> <i>"Here are raw notes from 5 interviews with restaurant owners. Extract (1) repeated pain points with quote evidence, (2) surprising behaviors, (3) feature requests vs. the underlying need — and flag where the request and the need differ. Rank pain points by how many participants raised them."</i> Same notes, same model — but now the output has structure, evidence, and a ranking you can take into a prioritization meeting.</p>
+
+      <h3 class="h3 mt6">Three habits that compound</h3>
+      <ul style="margin:10px 0 0 18px;color:var(--ink-2);font-size:14.5px;">
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Save what works.</b> A prompt that produced a great output is a reusable asset. Mine live in a doc I reach for daily — a few are on <a href="ai.html#prompts" style="color:var(--green-deep);font-weight:600;">the Prompts tab</a>.</li>
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Show, don't only tell.</b> One example of the output you want ("here's a user story written the way I like") is worth three paragraphs of instructions.</li>
+        <li><b style="color:var(--ink);">Ask it to push back.</b> Ending with "list what's ambiguous or missing before you start" catches the gaps in <i>your</i> thinking — which is the real job.</li>
+      </ul>
+
+      <div class="flex mt6">
+        <span class="note taped" style="transform:rotate(-2deg);"><span class="n-tag">takeaway</span>Context beats cleverness</span>
+        <span class="note g taped" style="transform:rotate(2deg);"><span class="n-tag">takeaway</span>First output = first draft</span>
+        <span class="note p taped" style="transform:rotate(-1deg);"><span class="n-tag">takeaway</span>One prompt, one job</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="text-align:center;">
+    <p class="lead small reveal" style="margin:0 auto;max-width:44ch;">Want the prompts I actually use? They're one tab away.</p>
+    <div class="flex reveal" style="justify-content:center;margin-top:20px;">
+      <a class="btn btn-primary" href="ai.html#prompts">See my prompts</a>
+      <a class="btn btn-ghost" href="ai.html#blogs">← All posts</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

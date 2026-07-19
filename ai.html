@@ -197,8 +197,8 @@
   <div class="wrap">
     <div class="tabs" role="tablist">
       <button class="tab on" role="tab" aria-selected="true" data-panel="panel-learning">Learnings</button>
-      <button class="tab" role="tab" aria-selected="false" data-panel="panel-prompts">Prompts</button>
       <button class="tab" role="tab" aria-selected="false" data-panel="panel-blogs">Blogs</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="panel-prompts">Prompts</button>
     </div>
 
     <!-- ===== LEARNINGS ===== -->
@@ -235,50 +235,54 @@
     <div class="tab-panel" id="panel-prompts" role="tabpanel">
       <p class="lead small mt5">Prompts I actually use as a PM — copy any of them.</p>
       <div class="grid-2 mt5 reveal" data-stagger>
-        <div class="card">
-          <span class="eyebrow y flat" style="font-size:9px;">DISCOVERY</span>
-          <h4 style="margin-top:12px;">Interview debrief</h4>
-          <p class="c-sub spec" style="font-size:12px;line-height:1.7;margin-top:8px;">"Here are my raw notes from 5 user interviews. Extract: (1) repeated pain points with quote evidence, (2) surprising behaviors, (3) feature requests vs. underlying needs — flag where the request and the need differ."</p>
-        </div>
-        <div class="card">
-          <span class="eyebrow y flat" style="font-size:9px;">SPEC</span>
-          <h4 style="margin-top:12px;">PRD red-team</h4>
-          <p class="c-sub spec" style="font-size:12px;line-height:1.7;margin-top:8px;">"You are a skeptical senior engineer. Read this PRD and list every ambiguity, missing edge case, and unstated assumption that would block you in sprint planning. Rank by risk."</p>
-        </div>
-        <div class="card">
-          <span class="eyebrow y flat" style="font-size:9px;">STRATEGY</span>
-          <h4 style="margin-top:12px;">Competitor teardown</h4>
-          <p class="c-sub spec" style="font-size:12px;line-height:1.7;margin-top:8px;">"Compare these 5 competitors on pricing model, ICP, onboarding flow, and wedge feature. Then answer: where is the segment they all underserve, and what would a product built only for that segment cut?"</p>
-        </div>
-        <div class="card">
-          <span class="eyebrow y flat" style="font-size:9px;">COMMS</span>
-          <h4 style="margin-top:12px;">Stakeholder update</h4>
-          <p class="c-sub spec" style="font-size:12px;line-height:1.7;margin-top:8px;">"Turn these sprint notes into a 5-line update for founders: shipped, learned, blocked, next, and the one metric that moved. No adjectives, numbers first."</p>
-        </div>
+        <a class="card card-pin" href="prompt-learn-any-topic.html" style="display:block;color:inherit;text-decoration:none;">
+          <span class="eyebrow y flat" style="font-size:9px;">LEARNING</span>
+          <h4 style="margin-top:12px;">Learn any topic, fast</h4>
+          <p class="c-sub spec" style="font-size:12px;line-height:1.7;margin-top:8px;">"Teach me [topic] from first principles. Structure it as a 30-page PDF: start with fundamentals, build up to advanced concepts, include examples and diagrams where useful, and end with a summary and further reading. Write it like a textbook chapter, not a listicle."</p>
+          <span class="spec" style="display:block;margin-top:12px;color:var(--green-deep);">OPEN — COPY IT + SEE A RESULT →</span>
+        </a>
+        <a class="card card-pin" href="prompt-market-research.html" style="display:block;color:inherit;text-decoration:none;">
+          <span class="eyebrow y flat" style="font-size:9px;">MARKET RESEARCH</span>
+          <h4 style="margin-top:12px;">Market research</h4>
+          <p class="c-sub spec" style="font-size:12px;line-height:1.7;margin-top:8px;">"Research the market for [product/industry]: market size and growth, key trends, major players, regulatory factors, and where demand is underserved. Cite sources where possible and flag anything that's an estimate vs. confirmed data."</p>
+          <span class="spec" style="display:block;margin-top:12px;color:var(--green-deep);">OPEN — COPY IT + SEE A RESULT →</span>
+        </a>
+        <a class="card card-pin" href="prompt-user-research.html" style="display:block;color:inherit;text-decoration:none;">
+          <span class="eyebrow y flat" style="font-size:9px;">USER RESEARCH</span>
+          <h4 style="margin-top:12px;">User research</h4>
+          <p class="c-sub spec" style="font-size:12px;line-height:1.7;margin-top:8px;">"Design a user research plan for [problem/feature]: research questions, ideal participant profile, interview script (open-ended, no leading questions), and how to synthesize findings into themes ranked by frequency and impact."</p>
+          <span class="spec" style="display:block;margin-top:12px;color:var(--green-deep);">OPEN — COPY IT + SEE A RESULT →</span>
+        </a>
+        <a class="card card-pin" href="prompt-competitor-research.html" style="display:block;color:inherit;text-decoration:none;">
+          <span class="eyebrow y flat" style="font-size:9px;">COMPETITOR RESEARCH</span>
+          <h4 style="margin-top:12px;">Competitor research</h4>
+          <p class="c-sub spec" style="font-size:12px;line-height:1.7;margin-top:8px;">"Compare [competitor 1], [competitor 2], [competitor 3] on pricing model, ICP, onboarding flow, and core differentiator. Then tell me: what segment do they all underserve, and what would a product built only for that segment leave out?"</p>
+          <span class="spec" style="display:block;margin-top:12px;color:var(--green-deep);">OPEN — COPY IT + SEE A RESULT →</span>
+        </a>
       </div>
     </div>
 
     <!-- ===== BLOGS ===== -->
     <div class="tab-panel" id="panel-blogs" role="tabpanel">
       <div class="mt6" style="display:grid;gap:var(--s5);max-width:760px;">
-        <article class="sheet reveal">
-          <span class="eyebrow flat">POST 01 · CAREER</span>
-          <h3 class="h3">The QA who wouldn't stop asking "why is this flow like this?"</h3>
-          <p class="small mt3" style="max-width:62ch;">I became a PM by accident — by annoying my founder with suggestions while I was supposed to be testing. This is the story of turning "this flow is wrong, here's how others do it" into a career: the course I took, the first tiny PRDs, and what QA taught me that most PMs never learn.</p>
-          <span class="spec" style="display:block;margin-top:14px;">FULL POST COMING SOON — ASK ME FOR THE DRAFT</span>
-        </article>
-        <article class="sheet reveal">
-          <span class="eyebrow flat">POST 02 · AI PM</span>
-          <h3 class="h3">What Quinn's first-month adoption taught me about shipping AI features</h3>
-          <p class="small mt3" style="max-width:62ch;">Quinn's launch numbers looked great. The lessons underneath them: why we scoped to three jobs, how proactive suggestions beat the blank prompt, and the difference between an AI feature that demos well and one that survives week four.</p>
-          <span class="spec" style="display:block;margin-top:14px;">FULL POST COMING SOON — ASK ME FOR THE DRAFT</span>
-        </article>
-        <article class="sheet reveal">
-          <span class="eyebrow flat">POST 03 · 0 → 1</span>
-          <h3 class="h3">Charging from day one: 16 customers, zero salespeople</h3>
-          <p class="small mt3" style="max-width:62ch;">We validated product-market demand in month one by refusing to launch free. What we learned about pricing SME SaaS — and why the first 16 "no sales team" customers taught us more than 1,000 signups would have.</p>
-          <span class="spec" style="display:block;margin-top:14px;">FULL POST COMING SOON — ASK ME FOR THE DRAFT</span>
-        </article>
+        <a class="sheet reveal" href="blog-better-prompts.html" style="display:block;color:inherit;text-decoration:none;">
+          <span class="eyebrow flat">POST 01 · PROMPTING</span>
+          <h3 class="h3">How to Write a Better Prompt as a PM</h3>
+          <p class="small mt3" style="max-width:62ch;">A practical framework for PMs to get sharper, more useful output from AI — structuring context, constraints, and desired format instead of one-line asks.</p>
+          <span class="spec" style="display:block;margin-top:14px;color:var(--green-deep);">READ THE FULL POST →</span>
+        </a>
+        <a class="sheet reveal" href="blog-building-with-ai.html" style="display:block;color:inherit;text-decoration:none;">
+          <span class="eyebrow flat">POST 02 · BUILDING WITH AI</span>
+          <h3 class="h3">The Process of Building Products with AI</h3>
+          <p class="small mt3" style="max-width:62ch;">How I actually go from idea to shipped feature using AI — from scoping and prototyping to validation — and where AI speeds things up vs. where it doesn't.</p>
+          <span class="spec" style="display:block;margin-top:14px;color:var(--green-deep);">READ THE FULL POST →</span>
+        </a>
+        <a class="sheet reveal" href="blog-product-judgment.html" style="display:block;color:inherit;text-decoration:none;">
+          <span class="eyebrow flat">POST 03 · PRODUCT SENSE</span>
+          <h3 class="h3">Product Management: The Judgment and Product Sense That Makes the Difference</h3>
+          <p class="small mt3" style="max-width:62ch;">AI can generate options, but it can't make the call. What good product judgment actually looks like, and why it's the one thing AI hasn't replaced.</p>
+          <span class="spec" style="display:block;margin-top:14px;color:var(--green-deep);">READ THE FULL POST →</span>
+        </a>
       </div>
     </div>
   </div>

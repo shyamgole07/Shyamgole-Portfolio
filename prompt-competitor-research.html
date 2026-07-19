@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>Prompt · Competitor research · Shyam Gole</title>
+<meta name="description" content="A prompt that turns a competitor comparison into a positioning insight — who do they all underserve? Copy it and see an example result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a on" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="section board" style="padding-bottom:var(--s7);">
+  <div class="wrap">
+    <a class="spec" href="ai.html#prompts" style="text-decoration:none;">← BACK TO AI NOTES · PROMPTS</a>
+    <div class="sheet reveal" style="max-width:820px;margin:var(--s5) auto 0;">
+      <span class="eyebrow y">PROMPT · COMPETITOR RESEARCH</span>
+      <h1 class="h2">Competitor research</h1>
+      <p class="measure mt3" style="color:var(--ink-2);">Most competitor analysis ends at a feature table. The last question in this prompt is the whole point: the underserved segment is where a new product wins. This shape of teardown fed directly into how we positioned QuickHub. Replace the three <b>[competitor]</b> slots with yours.</p>
+
+      <h3 class="h3 mt6">The prompt</h3>
+      <div class="card mt3" style="background:var(--board);">
+        <p class="spec" style="font-size:13px;line-height:1.8;color:var(--ink);">"Compare [competitor 1], [competitor 2], [competitor 3] on pricing model, ICP, onboarding flow, and core differentiator. Then tell me: what segment do they all underserve, and what would a product built only for that segment leave out?"</p>
+        <button class="chip mt4" data-copy="Compare [competitor 1], [competitor 2], [competitor 3] on pricing model, ICP, onboarding flow, and core differentiator. Then tell me: what segment do they all underserve, and what would a product built only for that segment leave out?"><span class="chip-label">Copy prompt</span> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+      </div>
+
+      <h3 class="h3 mt6">Why it works</h3>
+      <ul style="margin:10px 0 0 18px;color:var(--ink-2);font-size:14.5px;">
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Four fixed axes</b> (pricing, ICP, onboarding, differentiator) force an apples-to-apples comparison instead of three separate product tours.</li>
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">"What segment do they all underserve"</b> converts the table into a positioning hypothesis — the gap nobody is pricing or building for.</li>
+        <li><b style="color:var(--ink);">"What would it leave out"</b> is the underrated half: a product for the underserved segment wins by cutting, and this makes the cuts explicit.</li>
+      </ul>
+
+      <h3 class="h3 mt6">Example result</h3>
+      <p class="small mt2">Condensed sample comparing three (anonymized) reputation-management players:</p>
+      <div class="board mt3" style="border-radius:var(--r-card);padding:20px;">
+        <p class="spec" style="font-size:12px;line-height:1.9;color:var(--ink);">
+        <b style="color:var(--green-deep);">TEARDOWN — 3 REPUTATION-MANAGEMENT PLAYERS</b><br>
+        <br>
+        <b>Competitor A.</b> Per-location enterprise pricing · ICP: multi-location chains · sales-led onboarding (demo → contract) · differentiator: breadth, 20+ modules.<br>
+        <b>Competitor B.</b> Mid-tier subscription · ICP: SMBs with a marketing hire · self-serve but 10-step setup · differentiator: messaging inbox.<br>
+        <b>Competitor C.</b> Cheap/freemium · ICP: solo owners · instant signup · differentiator: price — but automation is thin.<br>
+        <br>
+        <b>Underserved segment.</b> The owner-operator with no marketing hire who still wants <i>automation</i>, not just a cheap dashboard — too small for A, too busy for B's setup, too ambitious for C.<br>
+        <b>What a product only for them leaves out.</b> Multi-location roll-ups, agency seats, white-labeling, deep analytics — in exchange for one-tap automations and WhatsApp-first workflows.</p>
+        <p class="spec" style="margin-top:12px;">SAMPLE OUTPUT · CONDENSED — RE-VERIFY PRICING PAGES YOURSELF, THEY CHANGE</p>
+      </div>
+
+      <div class="flex mt6">
+        <span class="note taped" style="transform:rotate(-2deg);"><span class="n-tag">tip</span>Re-run quarterly — positioning drifts</span>
+        <span class="note g taped" style="transform:rotate(2deg);"><span class="n-tag">tip</span>Pair with real onboarding walkthroughs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="text-align:center;">
+    <div class="flex reveal" style="justify-content:center;">
+      <a class="btn btn-primary" href="ai.html#prompts">← All prompts</a>
+      <a class="btn btn-ghost" href="prompt-user-research.html">Next: user research →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>The Process of Building Products with AI · Shyam Gole</title>
+<meta name="description" content="How I actually go from idea to shipped feature using AI — from scoping and prototyping to validation — and where AI speeds things up vs. where it doesn't.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a on" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="section board" style="padding-bottom:var(--s7);">
+  <div class="wrap">
+    <a class="spec" href="ai.html#blogs" style="text-decoration:none;">← BACK TO AI NOTES · BLOGS</a>
+    <div class="sheet reveal" style="max-width:820px;margin:var(--s5) auto 0;">
+      <span class="eyebrow">POST 02 · BUILDING WITH AI</span>
+      <h1 class="h2">The Process of Building Products with AI</h1>
+      <p class="spec" style="margin-top:10px;">BY SHYAM GOLE · 7 MIN READ</p>
+
+      <p class="measure mt5" style="color:var(--ink-2);">AI didn't change what a PM does. It compressed how long each step takes — some steps from days to hours, some not at all. After a year of building QuickHub features with AI in the loop (including Quinn, our own AI assistant), here's my honest map of the process: where AI is a rocket, and where it's just a rubber duck.</p>
+
+      <div class="board mt6" style="border-radius:var(--r-card);padding:20px;overflow:hidden;">
+        <svg class="thread-svg" viewBox="0 0 640 250" style="width:100%;height:auto;display:block;" role="img" aria-label="Diagram: five stages from idea to ship — scope, spec, prototype, validate, ship — with AI accelerating scope, spec and prototype, while validation and the final call stay human">
+          <!-- thread through all stages -->
+          <path d="M70 90 C 140 60, 180 120, 250 90 C 320 60, 360 120, 430 90 C 490 65, 520 110, 575 95" fill="none" stroke="#C43C3C" stroke-width="2"/>
+          <!-- stage 1 -->
+          <g transform="rotate(-2 70 110)">
+            <rect x="20" y="70" width="100" height="52" rx="2" fill="#CDEEDD"/>
+            <text x="70" y="92" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#0B4A33">SCOPE</text>
+            <text x="70" y="110" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing="1" fill="#0B4A33">AI ×10 FASTER</text>
+          </g>
+          <!-- stage 2 -->
+          <g transform="rotate(2 250 110)">
+            <rect x="200" y="70" width="100" height="52" rx="2" fill="#CDEEDD"/>
+            <text x="250" y="92" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#0B4A33">SPEC</text>
+            <text x="250" y="110" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing="1" fill="#0B4A33">AI DRAFTS IT</text>
+          </g>
+          <!-- stage 3 -->
+          <g transform="rotate(-2 430 110)">
+            <rect x="380" y="70" width="100" height="52" rx="2" fill="#CDEEDD"/>
+            <text x="430" y="92" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#0B4A33">PROTOTYPE</text>
+            <text x="430" y="110" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing="1" fill="#0B4A33">HOURS, NOT DAYS</text>
+          </g>
+          <!-- stage 4: human -->
+          <g transform="rotate(2 120 190)">
+            <rect x="60" y="165" width="120" height="52" rx="2" fill="#FFF3A6"/>
+            <text x="120" y="187" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#4A3D00">VALIDATE</text>
+            <text x="120" y="205" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing="1" fill="#4A3D00">HUMANS ONLY</text>
+          </g>
+          <!-- stage 5: human -->
+          <g transform="rotate(-2 430 190)">
+            <rect x="370" y="165" width="120" height="52" rx="2" fill="#FFF3A6"/>
+            <text x="430" y="187" text-anchor="middle" font-family="Kalam,cursive" font-size="14" fill="#4A3D00">THE CALL</text>
+            <text x="430" y="205" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing="1" fill="#4A3D00">JUDGMENT ONLY</text>
+          </g>
+          <path d="M180 191 C 250 200, 300 200, 370 191" fill="none" stroke="#C43C3C" stroke-width="2" stroke-dasharray="6 5"/>
+          <circle cx="70" cy="90" r="5" fill="#C43C3C"/><circle cx="575" cy="95" r="5" fill="#C43C3C"/>
+          <text x="560" y="200" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#C43C3C">green = AI</text>
+          <text x="560" y="220" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#C43C3C">yellow = you</text>
+        </svg>
+        <p class="spec" style="margin-top:8px;">THE COMPRESSED LOOP — AI accelerates the making; it can't do the deciding.</p>
+      </div>
+
+      <h3 class="h3 mt6">Stage by stage</h3>
+      <ul style="margin:10px 0 0 18px;color:var(--ink-2);font-size:14.5px;">
+        <li style="margin-bottom:10px;"><b style="color:var(--ink);">1 · Scope — AI as research analyst.</b> Interview notes, competitor teardowns, market scans: what used to take me a week of synthesis now takes an afternoon. I feed raw notes in and get themes, quotes, and contradictions out. The catch: AI synthesizes what you collected. If you talked to the wrong users, it summarizes the wrong users beautifully.</li>
+        <li style="margin-bottom:10px;"><b style="color:var(--ink);">2 · Spec — AI as first-drafter and red-teamer.</b> I draft the PRD skeleton with AI, then flip it: "you're a skeptical senior engineer — list every ambiguity that would block sprint planning." It catches edge cases before my engineers have to. The decisions inside the PRD — what's in, what's out, what "done" means — are still mine.</li>
+        <li style="margin-bottom:10px;"><b style="color:var(--ink);">3 · Prototype — the biggest unlock.</b> A clickable prototype used to mean days in Figma or a favor from an engineer. Now I get a working mock in hours and put it in front of users the same week. For Quinn, we tested conversation flows as prompts before writing a single line of product code.</li>
+        <li style="margin-bottom:10px;"><b style="color:var(--ink);">4 · Validate — stubbornly human.</b> AI can draft the interview script and synthesize the notes afterward, but the interview itself doesn't compress. Watching a restaurant owner hesitate over a button teaches you things no summary can. This is the stage where I've learned to slow down on purpose.</li>
+        <li><b style="color:var(--ink);">5 · Ship &amp; decide — judgment doesn't compress.</b> What to build next, what to kill, when "good enough" ships — AI will happily argue any side of these. The call is the job. That's a whole post of its own: <a href="blog-product-judgment.html" style="color:var(--green-deep);font-weight:600;">the judgment that makes the difference</a>.</li>
+      </ul>
+
+      <h3 class="h3 mt6">What this did to my week</h3>
+      <p class="measure mt2" style="color:var(--ink-2);">The honest summary: AI moved my time from <i>producing documents</i> to <i>talking to users and making decisions</i>. The parts of the job that felt like typing got cheap. The parts that felt like thinking got more valuable — because now everyone can generate options, and the differentiator is choosing well.</p>
+
+      <div class="flex mt6">
+        <span class="note taped" style="transform:rotate(-2deg);"><span class="n-tag">takeaway</span>AI compresses the making</span>
+        <span class="note g taped" style="transform:rotate(2deg);"><span class="n-tag">takeaway</span>Validation stays human</span>
+        <span class="note p taped" style="transform:rotate(-1deg);"><span class="n-tag">takeaway</span>Judgment is the job</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="text-align:center;">
+    <p class="lead small reveal" style="margin:0 auto;max-width:44ch;">The prompts behind stages 1 and 2 are on the Prompts tab — copy them.</p>
+    <div class="flex reveal" style="justify-content:center;margin-top:20px;">
+      <a class="btn btn-primary" href="ai.html#prompts">See my prompts</a>
+      <a class="btn btn-ghost" href="ai.html#blogs">← All posts</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

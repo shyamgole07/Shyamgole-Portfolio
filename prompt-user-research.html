@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>Prompt · User research · Shyam Gole</title>
+<meta name="description" content="A prompt that designs a full user research plan — questions, participants, interview script, and synthesis method. Copy it and see an example result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a on" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="section board" style="padding-bottom:var(--s7);">
+  <div class="wrap">
+    <a class="spec" href="ai.html#prompts" style="text-decoration:none;">← BACK TO AI NOTES · PROMPTS</a>
+    <div class="sheet reveal" style="max-width:820px;margin:var(--s5) auto 0;">
+      <span class="eyebrow y">PROMPT · USER RESEARCH</span>
+      <h1 class="h2">User research</h1>
+      <p class="measure mt3" style="color:var(--ink-2);">AI can't do the interview for you — but it can design the whole study in a minute. This is my pre-flight before any discovery sprint; the "no leading questions" clause alone has saved me from myself many times. Replace <b>[problem/feature]</b> with yours.</p>
+
+      <h3 class="h3 mt6">The prompt</h3>
+      <div class="card mt3" style="background:var(--board);">
+        <p class="spec" style="font-size:13px;line-height:1.8;color:var(--ink);">"Design a user research plan for [problem/feature]: research questions, ideal participant profile, interview script (open-ended, no leading questions), and how to synthesize findings into themes ranked by frequency and impact."</p>
+        <button class="chip mt4" data-copy="Design a user research plan for [problem/feature]: research questions, ideal participant profile, interview script (open-ended, no leading questions), and how to synthesize findings into themes ranked by frequency and impact."><span class="chip-label">Copy prompt</span> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+      </div>
+
+      <h3 class="h3 mt6">Why it works</h3>
+      <ul style="margin:10px 0 0 18px;color:var(--ink-2);font-size:14.5px;">
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Research questions ≠ interview questions.</b> Separating them keeps the study honest — you know what you're trying to learn before you script how to ask.</li>
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">"Open-ended, no leading questions"</b> kills the classic trap: "wouldn't it be great if…?" always gets a yes and teaches you nothing.</li>
+        <li><b style="color:var(--ink);">Synthesis is specified upfront</b> — themes ranked by frequency and impact — so five interviews become a prioritization input, not a pile of anecdotes.</li>
+      </ul>
+
+      <h3 class="h3 mt6">Example result</h3>
+      <p class="small mt2">Condensed sample with <b>[problem/feature] = "restaurant owners rarely respond to their Google reviews"</b>:</p>
+      <div class="board mt3" style="border-radius:var(--r-card);padding:20px;">
+        <p class="spec" style="font-size:12px;line-height:1.9;color:var(--ink);">
+        <b style="color:var(--green-deep);">RESEARCH PLAN — WHY OWNERS DON'T RESPOND TO REVIEWS</b><br>
+        <br>
+        <b>Research questions.</b> RQ1: Do owners see reviews as marketing, support, or noise? RQ2: What interrupts the response habit — time, language, tooling? RQ3: What would make responding feel worth it?<br>
+        <b>Participants.</b> 6–8 single-location owners, 50+ reviews on Google, mix of responders and non-responders; exclude anyone with a marketing agency.<br>
+        <b>Script (excerpt).</b> "Walk me through the last time you read a review of your restaurant. What happened next?" · "Show me where reviews fit in your day." · Probe: "You said 'later' — when is later, usually?" <i>(never: "would you use a tool that…")</i><br>
+        <b>Synthesis.</b> Code transcripts into themes; rank by frequency (how many raised it) × impact (how strongly it blocks responding); attach one verbatim quote per theme.</p>
+        <p class="spec" style="margin-top:12px;">SAMPLE OUTPUT · CONDENSED FOR SPACE</p>
+      </div>
+
+      <div class="flex mt6">
+        <span class="note taped" style="transform:rotate(-2deg);"><span class="n-tag">tip</span>Feed the notes back in for synthesis</span>
+        <span class="note g taped" style="transform:rotate(2deg);"><span class="n-tag">tip</span>The interview itself stays human</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="text-align:center;">
+    <div class="flex reveal" style="justify-content:center;">
+      <a class="btn btn-primary" href="ai.html#prompts">← All prompts</a>
+      <a class="btn btn-ghost" href="prompt-market-research.html">Next: market research →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

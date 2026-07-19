@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>Prompt · Market research · Shyam Gole</title>
+<meta name="description" content="A prompt for structured market research — size, trends, players, and underserved demand, with estimates flagged. Copy it and see an example result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a on" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="section board" style="padding-bottom:var(--s7);">
+  <div class="wrap">
+    <a class="spec" href="ai.html#prompts" style="text-decoration:none;">← BACK TO AI NOTES · PROMPTS</a>
+    <div class="sheet reveal" style="max-width:820px;margin:var(--s5) auto 0;">
+      <span class="eyebrow y">PROMPT · MARKET RESEARCH</span>
+      <h1 class="h2">Market research</h1>
+      <p class="measure mt3" style="color:var(--ink-2);">The starting gun for any new market question. I used this shape of research when scoping QuickHub's segments. The key line is the last one — making the model separate what's sourced from what's guessed. Replace <b>[product/industry]</b> with yours.</p>
+
+      <h3 class="h3 mt6">The prompt</h3>
+      <div class="card mt3" style="background:var(--board);">
+        <p class="spec" style="font-size:13px;line-height:1.8;color:var(--ink);">"Research the market for [product/industry]: market size and growth, key trends, major players, regulatory factors, and where demand is underserved. Cite sources where possible and flag anything that's an estimate vs. confirmed data."</p>
+        <button class="chip mt4" data-copy="Research the market for [product/industry]: market size and growth, key trends, major players, regulatory factors, and where demand is underserved. Cite sources where possible and flag anything that's an estimate vs. confirmed data."><span class="chip-label">Copy prompt</span> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+      </div>
+
+      <h3 class="h3 mt6">Why it works</h3>
+      <ul style="margin:10px 0 0 18px;color:var(--ink-2);font-size:14.5px;">
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">Named sections</b> (size, trends, players, regulation, underserved demand) mean nothing important gets skipped — and the output maps straight into a research doc.</li>
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">"Where demand is underserved"</b> is the PM question — it turns a book report into an opportunity scan.</li>
+        <li><b style="color:var(--ink);">"Estimate vs. confirmed"</b> is the honesty clause. Models state guesses confidently; this makes the confidence visible so you know what to verify.</li>
+      </ul>
+
+      <h3 class="h3 mt6">Example result</h3>
+      <p class="small mt2">Condensed sample with <b>[product/industry] = "review-management software for restaurants, India"</b>:</p>
+      <div class="board mt3" style="border-radius:var(--r-card);padding:20px;">
+        <p class="spec" style="font-size:12px;line-height:1.9;color:var(--ink);">
+        <b style="color:var(--green-deep);">MARKET SCAN — REVIEW MANAGEMENT, RESTAURANTS (INDIA)</b><br>
+        <br>
+        <b>Size &amp; growth.</b> Reputation-management software globally: multi-billion USD, low-teens CAGR <i>[ESTIMATE — analyst reports vary]</i>. India restaurant segment: no reliable direct figure; proxy = 500K+ organized restaurants, rising digital-listing adoption <i>[ESTIMATE]</i>.<br>
+        <b>Trends.</b> Reviews concentrate on Google over niche platforms; owners respond from mobile; WhatsApp is the de-facto business channel <i>[CONFIRMED — platform usage data]</i>.<br>
+        <b>Players.</b> Global suites priced for enterprise; local tools thin on automation. Gap between "too heavy" and "too basic."<br>
+        <b>Regulatory.</b> Platform ToS on review solicitation; data-consent rules for customer contact info <i>[CONFIRMED — verify current text]</i>.<br>
+        <b>Underserved.</b> Single-location owners who want review volume without a marketing team — price-sensitive, mobile-first, automation-hungry.</p>
+        <p class="spec" style="margin-top:12px;">SAMPLE OUTPUT · CONDENSED — ALWAYS VERIFY THE FLAGGED ESTIMATES</p>
+      </div>
+
+      <div class="flex mt6">
+        <span class="note taped" style="transform:rotate(-2deg);"><span class="n-tag">tip</span>Follow up: "size just the underserved segment"</span>
+        <span class="note g taped" style="transform:rotate(2deg);"><span class="n-tag">tip</span>Verify estimates before they hit a deck</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="text-align:center;">
+    <div class="flex reveal" style="justify-content:center;">
+      <a class="btn btn-primary" href="ai.html#prompts">← All prompts</a>
+      <a class="btn btn-ghost" href="prompt-competitor-research.html">Next: competitor research →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

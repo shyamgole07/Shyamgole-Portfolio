@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F4F6F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>Prompt · Learn any topic, fast · Shyam Gole</title>
+<meta name="description" content="A prompt for learning any topic from first principles — structured like a textbook chapter, not a listicle. Copy it and see an example result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a on" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<section class="section board" style="padding-bottom:var(--s7);">
+  <div class="wrap">
+    <a class="spec" href="ai.html#prompts" style="text-decoration:none;">← BACK TO AI NOTES · PROMPTS</a>
+    <div class="sheet reveal" style="max-width:820px;margin:var(--s5) auto 0;">
+      <span class="eyebrow y">PROMPT · LEARNING</span>
+      <h1 class="h2">Learn any topic, fast</h1>
+      <p class="measure mt3" style="color:var(--ink-2);">My default when I need to genuinely understand something new — evals, WhatsApp Business APIs, pricing models — not skim it. Asking for a textbook chapter instead of "explain X" forces depth, structure, and progression. Replace <b>[topic]</b> with yours.</p>
+
+      <h3 class="h3 mt6">The prompt</h3>
+      <div class="card mt3" style="background:var(--board);">
+        <p class="spec" style="font-size:13px;line-height:1.8;color:var(--ink);">"Teach me [topic] from first principles. Structure it as a 30-page PDF: start with fundamentals, build up to advanced concepts, include examples and diagrams where useful, and end with a summary and further reading. Write it like a textbook chapter, not a listicle."</p>
+        <button class="chip mt4" data-copy="Teach me [topic] from first principles. Structure it as a 30-page PDF: start with fundamentals, build up to advanced concepts, include examples and diagrams where useful, and end with a summary and further reading. Write it like a textbook chapter, not a listicle."><span class="chip-label">Copy prompt</span> <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+      </div>
+
+      <h3 class="h3 mt6">Why it works</h3>
+      <ul style="margin:10px 0 0 18px;color:var(--ink-2);font-size:14.5px;">
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">"From first principles"</b> stops the model from assuming background you don't have.</li>
+        <li style="margin-bottom:8px;"><b style="color:var(--ink);">"30-page PDF" and "textbook chapter"</b> set the depth and the shape — you get progression, not a bullet dump.</li>
+        <li><b style="color:var(--ink);">"Summary and further reading"</b> gives you a review loop and the next step, like a real course would.</li>
+      </ul>
+
+      <h3 class="h3 mt6">Example result</h3>
+      <p class="small mt2">Condensed sample with <b>[topic] = "evals for AI products"</b> — the real output runs chapter-length:</p>
+      <div class="board mt3" style="border-radius:var(--r-card);padding:20px;">
+        <p class="spec" style="font-size:12px;line-height:1.9;color:var(--ink);">
+        <b style="color:var(--green-deep);">EVALS FOR AI PRODUCTS — A FIELD GUIDE</b><br>
+        <br>
+        <b>1 · Fundamentals.</b> An eval is a repeatable test of model output quality. Where unit tests check code paths, evals check judgment: given this input, is this output acceptable? …<br>
+        <b>2 · Why traditional QA breaks.</b> The same prompt can produce different outputs; pass/fail becomes a distribution, not a boolean. …<br>
+        <b>3 · Types of evals.</b> Golden sets, LLM-as-judge, human review panels, A/B in production — with the failure modes of each. …<br>
+        <b>4 · Building your first eval set.</b> Start from real user transcripts, not imagined cases; 50 well-chosen examples beat 5,000 synthetic ones. …<br>
+        <b>5 · Advanced: regression gates.</b> Wiring evals into release so a prompt change that hurts quality blocks the ship. …<br>
+        <b>Summary.</b> Evals are the PM's spec, expressed as tests. <b>Further reading:</b> …</p>
+        <p class="spec" style="margin-top:12px;">SAMPLE OUTPUT · CONDENSED FOR SPACE</p>
+      </div>
+
+      <div class="flex mt6">
+        <span class="note taped" style="transform:rotate(-2deg);"><span class="n-tag">tip</span>Ask follow-ups chapter by chapter</span>
+        <span class="note g taped" style="transform:rotate(2deg);"><span class="n-tag">tip</span>End with "quiz me on this"</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="text-align:center;">
+    <div class="flex reveal" style="justify-content:center;">
+      <a class="btn btn-primary" href="ai.html#prompts">← All prompts</a>
+      <a class="btn btn-ghost" href="blog-better-prompts.html">How I write prompts →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
