@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#232A33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>Ridezei — Intercity carpooling, rebuilt · Shyam Gole</title>
+<meta name="description" content="A self-directed product case study: rebuilding intercity carpooling for India around layered safety, cancellation fairness, and visual seat selection — with a playable prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* =========================================================
+     RIDEZEI CASE STUDY — "deck on one scroll"
+     Full-bleed colour slides, Workbench palette
+     ========================================================= */
+  .slide{padding:var(--s9) 0;position:relative;}
+  .slide .cs{max-width:760px;margin:0 auto;}
+  .cs p{color:var(--ink-2);}
+
+  /* slide backgrounds — curated, on-brand */
+  .bg-paper{background:var(--paper);}
+  .bg-mint{background:#E8F5EF;}
+  .bg-butter{background:#FBF5D6;}
+  .bg-blush{background:#FCEDF0;}
+  .bg-board{background:var(--board);background-image:radial-gradient(rgba(35,42,51,.10) 1px,transparent 1px);background-size:20px 20px;}
+  .bg-ink{background:var(--ink);}
+  .bg-forest{background:#0F3D33;}
+
+  /* consistent slide header */
+  .slide-head{margin-bottom:var(--s6);}
+  .slide-kicker{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--green-deep);display:inline-flex;align-items:center;gap:9px;}
+  .slide-kicker::before{content:'';width:22px;height:2px;background:currentColor;border-radius:2px;}
+  .slide-h{font-size:clamp(27px,3.6vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin-top:14px;}
+  .slide-sub{font-size:16px;color:var(--ink-2);margin-top:8px;max-width:52ch;}
+  .cs-body p + p{margin-top:var(--s4);}
+  .cs-body b{color:var(--ink);}
+
+  /* dark-slide text treatment */
+  .slide.dark .slide-h,.slide.dark .cs-body b,.slide.dark .m-v{color:#fff;}
+  .slide.dark .slide-kicker{color:var(--marker);}
+  .slide.dark .slide-sub,.slide.dark .cs-body p,.slide.dark .cs-lead,.slide.dark .proto-cap{color:rgba(255,255,255,.80);}
+  .slide.dark .proto-cap b{color:#fff;}
+  .slide.dark .cs-meta{border-color:rgba(255,255,255,.18);}
+  .slide.dark .m-k{color:rgba(255,255,255,.6);}
+  .slide.dark .btn-ghost{color:rgba(255,255,255,.82);}
+  .slide.dark .btn-ghost:hover{color:#fff;background:rgba(255,255,255,.12);}
+
+  /* header slide */
+  .cs-lead{font-size:18.5px;color:rgba(255,255,255,.82);line-height:1.6;}
+  .cs-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s4);margin-top:var(--s6);border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);padding:var(--s5) 0;}
+  .cs-meta .m-k{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+  .cs-meta .m-v{font-size:14px;font-weight:600;color:#fff;margin-top:5px;}
+  .cs-back{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.7);text-decoration:none;}
+  .cs-back:hover{color:#fff;}
+  .display.light{color:#fff;}
+
+  /* feature list */
+  .cs-list{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;}
+  .cs-list li{position:relative;font-size:14px;color:var(--ink-2);padding:9px 12px 9px 30px;background:var(--paper);border:1px solid var(--line);border-radius:8px;}
+  .cs-list li::before{content:'✓';position:absolute;left:12px;top:9px;color:var(--green);font-weight:700;}
+
+  /* PROBLEM → SOLUTION pair */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--s5);}
+  .pane{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .pill{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;}
+  .pill.prob{background:#FCE7E7;color:#9a2b2b;}
+  .pill.sol{background:var(--note-g);color:var(--note-g-ink);}
+  .pane h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin-top:11px;}
+  .pane p{font-size:13.5px;color:var(--ink-2);margin-top:9px;}
+  .pane .who{display:block;font-size:12.5px;color:var(--ink-2);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);}
+  .pane .who b{color:var(--ink);}
+  .pane ul{list-style:none;margin:11px 0 0;padding:0;}
+  .pane li{position:relative;font-size:13.5px;color:var(--ink);padding-left:19px;margin-bottom:8px;line-height:1.45;}
+  .pane li::before{content:'';position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .pane .trade{display:block;font-size:12.5px;color:var(--ink-2);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);}
+  .pane .trade b{color:var(--ink);font-weight:700;}
+  @media(max-width:620px){.pair{grid-template-columns:1fr;}}
+
+  /* callout */
+  .cs-note{border-left:3px solid var(--green);background:var(--paper);border-radius:0 10px 10px 0;padding:16px 18px;margin-top:var(--s5);box-shadow:var(--sh-card);}
+  .cs-note b{display:block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep);margin-bottom:6px;}
+  .cs-note p{font-size:14px;color:var(--ink-2);margin:0;}
+
+  /* priority table */
+  .ptable{width:100%;border-collapse:collapse;margin-top:var(--s4);font-size:13.5px;border-radius:var(--r-card);border:1px solid var(--line);overflow:hidden;background:var(--paper);}
+  .ptable th{text-align:left;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);background:rgba(35,42,51,.05);padding:11px 14px;font-weight:500;}
+  .ptable td{padding:11px 14px;border-top:1px solid var(--line);color:var(--ink-2);}
+  .ptable td:first-child{color:var(--ink);font-weight:600;}
+  .tag{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.05em;padding:3px 8px;border-radius:var(--r-tag);white-space:nowrap;}
+  .tag-p0{background:var(--thread);color:#fff;}
+  .tag-p1{background:var(--note-y);color:var(--note-y-ink);}
+  .tag-p2{background:var(--board);color:var(--ink-2);}
+  .tag-ts{background:var(--note-g);color:var(--note-g-ink);}
+  .tag-fd{background:var(--ink);color:#fff;}
+  @media(max-width:560px){.ptable{display:block;overflow-x:auto;white-space:nowrap;}}
+
+  /* metrics */
+  .mset{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:var(--s5);}
+  .mset .mg{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .mset .mg h4{font-size:14.5px;font-weight:800;}
+  .mset .mg ul{list-style:none;margin:11px 0 0;padding:0;}
+  .mset .mg li{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--line);line-height:1.4;}
+  .mset .mg li b{color:var(--green-deep);}
+
+  .nlist{list-style:none;margin:var(--s3) 0 0;padding:0;}
+  .nlist li{position:relative;font-size:14.5px;color:var(--ink-2);padding-left:20px;margin-bottom:9px;}
+  .nlist li::before{content:'';position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .oq{list-style:none;margin:var(--s3) 0 0;padding:0;}
+  .oq li{position:relative;font-size:14px;color:var(--ink-2);padding:11px 0 11px 26px;border-bottom:1px solid var(--line);}
+  .oq li::before{content:'?';position:absolute;left:4px;top:11px;font-family:var(--font-mono);font-weight:600;color:var(--thread);}
+
+  /* prototype preview phone (on the forest slide) */
+  .proto-stage{display:flex;justify-content:center;margin-top:var(--s5);}
+  .proto-preview{position:relative;display:block;width:284px;max-width:84vw;border:10px solid #0a2620;border-radius:42px;background:#0a2620;box-shadow:0 24px 52px rgba(0,0,0,.4);text-decoration:none;overflow:hidden;transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease);}
+  .proto-preview:hover{transform:translateY(-6px);box-shadow:0 32px 60px rgba(0,0,0,.5);}
+  .pp-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:92px;height:19px;background:#0a2620;border-radius:0 0 14px 14px;z-index:4;}
+  .pp-screen{position:relative;border-radius:32px;overflow:hidden;background:#faf9f5;aspect-ratio:284/582;padding:32px 15px 15px;display:flex;flex-direction:column;gap:11px;}
+  .pp-top{display:flex;align-items:center;gap:10px;padding:2px 4px;}
+  .pp-logo{width:36px;height:36px;flex:0 0 auto;border-radius:10px;background:#0F3D33;color:#FFD23F;font-family:var(--font-note);font-weight:700;font-size:21px;display:flex;align-items:center;justify-content:center;}
+  .pp-hi span{display:block;font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;}
+  .pp-hi b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);margin-top:1px;}
+  .pp-card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 14px rgba(35,42,51,.06);padding:11px;display:flex;flex-direction:column;gap:8px;}
+  .pp-field{display:flex;align-items:center;gap:9px;padding:7px 8px;background:var(--board);border-radius:9px;}
+  .pp-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+  .pp-dot.g{background:var(--green);}.pp-dot.r{background:var(--thread);}
+  .pp-field span{font-family:var(--font-mono);font-size:7.5px;letter-spacing:.1em;color:var(--ink-3);display:block;}
+  .pp-field b{font-size:12.5px;font-weight:700;color:var(--ink);}
+  .pp-mrow{display:flex;gap:8px;}
+  .pp-mini{flex:1;padding:7px 9px;background:var(--board);border-radius:9px;}
+  .pp-mini span{font-family:var(--font-mono);font-size:7.5px;letter-spacing:.1em;color:var(--ink-3);display:block;}
+  .pp-mini b{font-size:11.5px;font-weight:700;color:var(--ink);}
+  .pp-search{background:#FFD23F;color:#4A3D00;text-align:center;font-weight:800;font-size:12.5px;padding:10px;border-radius:10px;}
+  .pp-lbl{font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;color:var(--ink-3);padding-left:4px;}
+  .pp-pop{display:flex;align-items:center;gap:8px;background:#0F3D33;border-radius:13px;padding:11px 13px;}
+  .pp-pop div{flex:1;}
+  .pp-pop b{display:block;font-size:12.5px;font-weight:700;color:#fff;}
+  .pp-pop span{display:block;font-size:9.5px;color:#9fc4b8;margin-top:2px;}
+  .pp-pop i{color:#FFD23F;font-style:normal;font-size:15px;font-weight:700;}
+  .pp-nav{margin-top:auto;display:flex;justify-content:space-around;align-items:center;background:#0F3D33;border-radius:15px;padding:10px 15px;}
+  .pp-nav i{width:15px;height:15px;border-radius:5px;background:#2b5b50;}
+  .pp-nav i.on{background:#FFD23F;width:32px;}
+  .pp-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(10,38,32,.15),rgba(10,38,32,.48));transition:background var(--t-base);}
+  .proto-preview:hover .pp-overlay{background:linear-gradient(180deg,rgba(10,38,32,.05),rgba(10,38,32,.32));}
+  .pp-play{width:58px;height:58px;border-radius:50%;background:var(--marker);color:#4A3D00;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform var(--t-base) var(--ease);}
+  .pp-play svg{width:25px;height:25px;margin-left:3px;}
+  .proto-preview:hover .pp-play{transform:scale(1.09);}
+  .pp-btn{font-family:var(--font-display);font-weight:800;font-size:14.5px;color:#fff;background:rgba(10,38,32,.6);padding:9px 17px;border-radius:999px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+  .proto-cap{max-width:440px;text-align:center;font-size:13.5px;margin:var(--s5) auto 0;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a on" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ============ SLIDE 00 · TITLE (charcoal) ============ -->
+<section class="slide dark bg-ink">
+  <div class="wrap">
+    <div class="cs">
+      <a class="cs-back" href="portfolio.html">← BACK TO PORTFOLIO</a>
+      <div style="margin-top:var(--s5);">
+        <span class="eyebrow y">CASE STUDY 01 · RIDEZEI</span>
+        <h1 class="display light reveal" style="margin-top:16px;">Intercity carpooling for India, <mark class="hl">rebuilt</mark>.</h1>
+        <p class="cs-lead reveal" style="margin-top:16px;">Rebuilt around the three things every existing app gets wrong. A self-directed case study — research, prioritization, a design system, and a prototype you can play with.</p>
+
+        <div class="cs-meta reveal">
+          <div><div class="m-k">Role</div><div class="m-v">Product Manager (solo)</div></div>
+          <div><div class="m-k">Scope</div><div class="m-v">0→1 PRD · Design system · Prototype</div></div>
+          <div><div class="m-k">Timeframe</div><div class="m-v">2026 · self-directed</div></div>
+          <div><div class="m-k">Corridor</div><div class="m-v">Pune ↔ Mumbai</div></div>
+        </div>
+
+        <div class="flex reveal" style="margin-top:var(--s6);">
+          <a class="btn btn-primary" href="#prototype">Try the prototype ↓</a>
+          <a class="btn btn-ghost" href="#gaps">Jump to problems &amp; fixes →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 01 · PROBLEM (white) ============ -->
+<section class="slide bg-paper">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">01 / 07 · The problem</span>
+        <h2 class="slide-h">A whole segment nobody's building for</h2>
+        <p class="slide-sub">Different journey, different price sensitivity, different trust problem.</p>
+      </div>
+      <div class="cs-body">
+        <p>BlaBlaCar exited India in 2017, and nobody properly filled the intercity carpool gap since. The apps that exist today — Quick Ride, sRide, Togopool — are built for <b>intracity daily office commutes</b>, not for the 40–400 km intercity trip. They're served by products designed for none of it.</p>
+        <p>The people stuck in the middle: <b>young professionals, 22–32, mixed gender</b> — choosing between buses and trains (cheap, uncomfortable, rigid) and outstation cabs (comfortable, expensive), with nothing fairly priced in between.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 02 · WHAT'S SOLVED (mint) ============ -->
+<section class="slide bg-mint">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">02 / 07 · What's already solved</span>
+        <h2 class="slide-h">Credit where it's due</h2>
+        <p class="slide-sub">Being fair to the incumbents is what makes the rest credible.</p>
+      </div>
+      <div class="cs-body">
+        <p>These are solved, expected, and <b>not where a new product competes</b>:</p>
+        <ul class="cs-list">
+          <li>Phone OTP + Aadhaar verification</li>
+          <li>Same-gender ride filter</li>
+          <li>Real-time GPS tracking</li>
+          <li>In-app chat</li>
+          <li>Cashless payments</li>
+          <li>Star ratings</li>
+        </ul>
+        <p style="margin-top:var(--s5);">Table stakes. So I built <i>past</i> this line, not on it — which brings us to the three gaps that actually matter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 03 · GAPS & FIXES (board grid) ============ -->
+<section class="slide bg-board" id="gaps">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">03 / 07 · The core</span>
+        <h2 class="slide-h">The gaps — and what I proposed</h2>
+        <p class="slide-sub">Three problems nobody's closing. Each one, with my proposed fix beside it.</p>
+      </div>
+
+      <div class="pair">
+        <div class="pane">
+          <span class="pill prob">Problem 01</span>
+          <h3>Safety is a single toggle, not a system</h3>
+          <p>Every competitor's "safety feature" is a same-gender filter and a panic button. Nothing protects the rider <i>during</i> the trip — no live trip-sharing, no check-ins, no verified profile depth beyond a badge.</p>
+          <span class="who"><b>Hurts most:</b> a woman traveling 150 km with a stranger. A toggle isn't reassurance.</span>
+        </div>
+        <div class="pane">
+          <span class="pill sol">My solution</span>
+          <ul>
+            <li>Aadhaar-verified profiles with real depth</li>
+            <li>Live location + auto trip-sharing to emergency contacts</li>
+            <li>Silent check-ins every 45 minutes</li>
+            <li>One-tap SOS</li>
+          </ul>
+          <span class="trade"><b>Trade-off:</b> chose <i>silent</i> check-ins over loud ones, so a rider under duress isn't forced to react in front of the person causing concern.</span>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="pane">
+          <span class="pill prob">Problem 02</span>
+          <h3>Cancellation has no fairness model</h3>
+          <p>Reviews name last-minute cancellations as the #1 complaint. Quick Ride advertises a no-cancellation policy but doesn't enforce it. Drivers now demand 50% upfront informally — the market already voted the system doesn't work.</p>
+          <span class="who"><b>Hurts most:</b> both sides — riders left stranded, drivers eating empty seats.</span>
+        </div>
+        <div class="pane">
+          <span class="pill sol">My solution</span>
+          <ul>
+            <li>Tiered cancellation charges by time before departure (free &gt;12 hrs → scaling to no-show)</li>
+            <li>A reliability score — starts at 100, recoverable, resets after 5 clean trips</li>
+            <li>Emergency-exception flow: 3/year, reviewed in 24 hrs</li>
+          </ul>
+          <span class="trade"><b>Trade-off:</b> rejected both a zero-penalty model (kills supply) and a rigid Uber-style penalty (punishes real emergencies).</span>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="pane">
+          <span class="pill prob">Problem 03</span>
+          <h3>No visual seat selection, anywhere</h3>
+          <p>Every Indian carpool app treats a car as an undifferentiated blob of "seats available: 2." None let a rider see or choose <i>which</i> seat — window vs. middle, a motion-sickness-friendly spot, a premium seat.</p>
+          <span class="who"><b>Hurts most:</b> anyone who's been carsick in a middle seat for 3 hours.</span>
+        </div>
+        <div class="pane">
+          <span class="pill sol">My solution</span>
+          <ul>
+            <li>Visual seat-selection map at booking</li>
+            <li>Remembered seat preference for return trips</li>
+            <li>One-tap "any available seat"</li>
+          </ul>
+          <span class="trade"><b>Why it matters:</b> the differentiator competitors literally do not have — a solved pattern everywhere else in travel booking.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 04 · PRIORITIES (butter) ============ -->
+<section class="slide bg-butter">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">04 / 07 · Prioritization</span>
+        <h2 class="slide-h">Why these three, in this order</h2>
+        <p class="slide-sub">The call — judgment, not just taste.</p>
+      </div>
+      <div class="cs-body">
+        <p>Ranked by (1) how broken it is today, (2) how directly it drives <b>trust</b> — the real currency of a stranger-in-a-car product — and (3) defensibility.</p>
+        <table class="ptable">
+          <thead><tr><th>Problem</th><th>Solved by competitors?</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr><td>Same-gender filter</td><td>Yes (Quick Ride)</td><td><span class="tag tag-ts">TABLE STAKES</span></td></tr>
+            <tr><td>Layered in-trip safety</td><td>No</td><td><span class="tag tag-p0">P0</span></td></tr>
+            <tr><td>Cancellation fairness</td><td>Broken everywhere</td><td><span class="tag tag-p0">P0</span></td></tr>
+            <tr><td>Visual seat selection</td><td>No one has it</td><td><span class="tag tag-p0">P0</span></td></tr>
+            <tr><td>Intercity-first positioning</td><td>Orphaned segment</td><td><span class="tag tag-fd">FOUNDATION</span></td></tr>
+            <tr><td>Multi-dimensional ratings</td><td>Weak everywhere</td><td><span class="tag tag-p1">P1</span></td></tr>
+            <tr><td>Pickup-point precision</td><td>Broken everywhere</td><td><span class="tag tag-p1">P1</span></td></tr>
+            <tr><td>Driver-side product depth</td><td>Neglected</td><td><span class="tag tag-p2">P2</span></td></tr>
+          </tbody>
+        </table>
+        <div class="cs-note">
+          <b>Deliberately out of MVP</b>
+          <p>Subscription pricing, an in-app cash fallback, and direct 112 (emergency) integration were left out on purpose — each adds surface area without moving the three things that build first-trip trust. Naming what you <i>didn't</i> build is a stronger signal than a feature-complete fantasy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 05 · PROTOTYPE (forest) ============ -->
+<section class="slide dark bg-forest" id="prototype">
+  <div class="wrap">
+    <div class="cs reveal" style="text-align:center;">
+      <div class="slide-head" style="display:inline-block;">
+        <span class="slide-kicker" style="justify-content:center;">05 / 07 · Playable</span>
+        <h2 class="slide-h">Try the prototype</h2>
+        <p class="slide-sub" style="margin-left:auto;margin-right:auto;">Not a mockup — a working, fully clickable booking flow.</p>
+      </div>
+
+      <div class="proto-stage">
+        <a class="proto-preview" href="ridezei-prototype-standalone.html" target="_blank" rel="noopener" aria-label="Open the Ridezei prototype in a new tab">
+          <span class="pp-notch"></span>
+          <div class="pp-screen" aria-hidden="true">
+            <div class="pp-top">
+              <span class="pp-logo">z.</span>
+              <div class="pp-hi"><span>Good morning</span><b>Where to today?</b></div>
+            </div>
+            <div class="pp-card">
+              <div class="pp-field"><i class="pp-dot g"></i><div><span>FROM</span><b>Pune</b></div></div>
+              <div class="pp-field"><i class="pp-dot r"></i><div><span>TO</span><b>Mumbai</b></div></div>
+              <div class="pp-mrow">
+                <div class="pp-mini"><span>DATE</span><b>Sat 26 Jul</b></div>
+                <div class="pp-mini"><span>SEATS</span><b>1</b></div>
+              </div>
+              <div class="pp-search">Search rides</div>
+            </div>
+            <span class="pp-lbl">POPULAR THIS WEEKEND</span>
+            <div class="pp-pop"><div><b>Pune → Mumbai</b><span>From ₹450 · 42 rides</span></div><i>→</i></div>
+            <div class="pp-nav"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="pp-overlay">
+            <span class="pp-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="pp-btn">Let's see the prototype</span>
+          </div>
+        </a>
+      </div>
+      <p class="proto-cap">Opens in a new tab. Watch for the <b>visual seat picker</b>, the <b>floating nav</b>, and the <b>one-yellow-CTA discipline</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 06 · METRICS (mint) ============ -->
+<section class="slide bg-mint">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">06 / 07 · Success metrics</span>
+        <h2 class="slide-h">How we'd know it worked</h2>
+        <p class="slide-sub">Targets tied to the three problems — not results.</p>
+      </div>
+      <div class="cs-body">
+        <p>This is a case study, not a live product, so I won't fabricate outcome data. These are the targets I'd hold the launch to:</p>
+        <div class="mset">
+          <div class="mg"><h4>Safety</h4><ul>
+            <li>Female rider retention <b>45%+</b> at month 2</li>
+            <li>Safety incidents <b>&lt;0.5</b> / 1,000 trips</li>
+          </ul></div>
+          <div class="mg"><h4>Fairness</h4><ul>
+            <li>Late cancellations under <b>3%</b></li>
+            <li>Avg reliability score above <b>85</b></li>
+          </ul></div>
+          <div class="mg"><h4>Control</h4><ul>
+            <li><b>60%+</b> of bookings use seat selection</li>
+            <li>NPS lift of <b>+10</b> for users</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 07 · WHAT'S NEXT (blush) ============ -->
+<section class="slide bg-blush">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">07 / 07 · What's next</span>
+        <h2 class="slide-h">Honest and forward-looking</h2>
+        <p class="slide-sub">There's no clean finish line — and pretending otherwise is a red flag.</p>
+      </div>
+      <div class="cs-body">
+        <ul class="nlist">
+          <li>Full screen set still in progress — rider ~20 screens, driver ~12 screens.</li>
+          <li>I'd interview the Priya-persona rider before locking the safety copy — right now it's review-mined, not primary research.</li>
+        </ul>
+        <p style="margin-top:var(--s5);"><b>Open questions still on the wall:</b></p>
+        <ul class="oq">
+          <li>Subscription vs. per-ride commission — which pricing model sustains both sides?</li>
+          <li>Do driver reliability scores show <i>before</i> acceptance, or only after?</li>
+          <li>How much of the safety system is on-by-default without feeling like surveillance?</li>
+        </ul>
+        <div class="cs-note">
+          <b>Research insight</b>
+          <p>The one real primary-research signal is driver-ghosting — drivers demanding partial upfront payment because cancellations burned them. Everything else in the safety copy is a hypothesis until interviews confirm it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSE (charcoal) ============ -->
+<section class="slide dark bg-ink" style="padding:var(--s8) 0;">
+  <div class="wrap" style="text-align:center;">
+    <p class="cs-lead reveal" style="margin:0 auto;max-width:40ch;">Want to go deeper, or talk through the calls?</p>
+    <div class="flex reveal" style="justify-content:center;margin-top:var(--s5);">
+      <a class="btn btn-primary" href="ridezei-prototype-standalone.html" target="_blank" rel="noopener">Open the prototype ↗</a>
+      <a class="btn btn-secondary" href="contact.html">Get in touch</a>
+      <a class="btn btn-ghost" href="portfolio.html">← All case studies</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
