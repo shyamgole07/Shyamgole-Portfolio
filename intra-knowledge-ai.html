@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#232A33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>Intra Knowledge AI — An internal assistant that refuses to guess · Shyam Gole</title>
+<meta name="description" content="A self-directed product case study: an internal AI assistant for a 2,000-person company that answers only from approved documents, cites the source every time, and escalates when it doesn't know — with a playable prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* =========================================================
+     INTRA KNOWLEDGE AI CASE STUDY — "deck on one scroll"
+     Same slide architecture as Ridezei, Workbench palette
+     ========================================================= */
+  .slide{padding:var(--s9) 0;position:relative;}
+  .slide .cs{max-width:760px;margin:0 auto;}
+  .cs p{color:var(--ink-2);}
+
+  /* slide backgrounds */
+  .bg-paper{background:var(--paper);}
+  .bg-mint{background:#E8F5EF;}
+  .bg-butter{background:#FBF5D6;}
+  .bg-blush{background:#FCEDF0;}
+  .bg-sand{background:#F6EFE6;}
+  .bg-board{background:var(--board);background-image:radial-gradient(rgba(35,42,51,.10) 1px,transparent 1px);background-size:20px 20px;}
+  .bg-ink{background:var(--ink);}
+  .bg-graphite{background:#171F29;}
+
+  /* consistent slide header */
+  .slide-head{margin-bottom:var(--s6);}
+  .slide-kicker{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--green-deep);display:inline-flex;align-items:center;gap:9px;}
+  .slide-kicker::before{content:'';width:22px;height:2px;background:currentColor;border-radius:2px;}
+  .slide-h{font-size:clamp(27px,3.6vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin-top:14px;}
+  .slide-sub{font-size:16px;color:var(--ink-2);margin-top:8px;max-width:52ch;}
+  .cs-body p + p{margin-top:var(--s4);}
+  .cs-body b{color:var(--ink);}
+
+  /* dark-slide text treatment */
+  .slide.dark .slide-h,.slide.dark .cs-body b,.slide.dark .m-v{color:#fff;}
+  .slide.dark .slide-kicker{color:var(--marker);}
+  .slide.dark .slide-sub,.slide.dark .cs-body p,.slide.dark .cs-lead,.slide.dark .proto-cap{color:rgba(255,255,255,.80);}
+  .slide.dark .proto-cap b{color:#fff;}
+  .slide.dark .cs-meta{border-color:rgba(255,255,255,.18);}
+  .slide.dark .m-k{color:rgba(255,255,255,.6);}
+  .slide.dark .btn-ghost{color:rgba(255,255,255,.82);}
+  .slide.dark .btn-ghost:hover{color:#fff;background:rgba(255,255,255,.12);}
+
+  /* header slide */
+  .cs-lead{font-size:18.5px;color:rgba(255,255,255,.82);line-height:1.6;}
+  .cs-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s4);margin-top:var(--s6);border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);padding:var(--s5) 0;}
+  .cs-meta .m-k{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+  .cs-meta .m-v{font-size:14px;font-weight:600;color:#fff;margin-top:5px;}
+  .cs-back{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.7);text-decoration:none;}
+  .cs-back:hover{color:#fff;}
+  .display.light{color:#fff;}
+
+  /* feature list */
+  .cs-list{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;}
+  .cs-list li{position:relative;font-size:14px;color:var(--ink-2);padding:9px 12px 9px 30px;background:var(--paper);border:1px solid var(--line);border-radius:8px;}
+  .cs-list li::before{content:'✓';position:absolute;left:12px;top:9px;color:var(--green);font-weight:700;}
+  .cs-list li b{color:var(--ink);}
+
+  /* two-user cards */
+  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--s5);}
+  .who-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .who-card .who-k{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep);}
+  .who-card h3{font-size:16.5px;font-weight:800;margin-top:9px;}
+  .who-card p{font-size:13.5px;color:var(--ink-2);margin-top:9px;}
+  @media(max-width:620px){.who-grid{grid-template-columns:1fr;}}
+
+  /* PROBLEM → SOLUTION pair */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--s5);}
+  .pane{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .pill{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;}
+  .pill.prob{background:#FCE7E7;color:#9a2b2b;}
+  .pill.sol{background:var(--note-g);color:var(--note-g-ink);}
+  .pane h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin-top:11px;}
+  .pane p{font-size:13.5px;color:var(--ink-2);margin-top:9px;}
+  .pane .who{display:block;font-size:12.5px;color:var(--ink-2);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);}
+  .pane .who b{color:var(--ink);}
+  .pane ul{list-style:none;margin:11px 0 0;padding:0;}
+  .pane li{position:relative;font-size:13.5px;color:var(--ink);padding-left:19px;margin-bottom:8px;line-height:1.45;}
+  .pane li::before{content:'';position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .pane .trade{display:block;font-size:12.5px;color:var(--ink-2);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);}
+  .pane .trade b{color:var(--ink);font-weight:700;}
+  @media(max-width:620px){.pair{grid-template-columns:1fr;}}
+
+  /* callout */
+  .cs-note{border-left:3px solid var(--green);background:var(--paper);border-radius:0 10px 10px 0;padding:16px 18px;margin-top:var(--s5);box-shadow:var(--sh-card);}
+  .cs-note b{display:block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep);margin-bottom:6px;}
+  .cs-note p{font-size:14px;color:var(--ink-2);margin:0;}
+  .cs-note.warn{border-left-color:var(--thread);}
+  .cs-note.warn b{color:#9a2b2b;}
+
+  /* priority table */
+  .ptable{width:100%;border-collapse:collapse;margin-top:var(--s4);font-size:13.5px;border-radius:var(--r-card);border:1px solid var(--line);overflow:hidden;background:var(--paper);}
+  .ptable th{text-align:left;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);background:rgba(35,42,51,.05);padding:11px 14px;font-weight:500;}
+  .ptable td{padding:11px 14px;border-top:1px solid var(--line);color:var(--ink-2);}
+  .ptable td:first-child{color:var(--ink);font-weight:600;}
+  .ptable .step{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-right:8px;}
+  .tag{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.05em;padding:3px 8px;border-radius:var(--r-tag);white-space:nowrap;}
+  .tag-p0{background:var(--thread);color:#fff;}
+  .tag-p1{background:var(--note-y);color:var(--note-y-ink);}
+  .tag-p2{background:var(--board);color:var(--ink-2);}
+  .tag-chain{background:var(--green);color:#fff;}
+  .tag-fd{background:var(--ink);color:#fff;}
+  @media(max-width:560px){.ptable{display:block;overflow-x:auto;white-space:nowrap;}}
+
+  /* metrics */
+  .mset{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:var(--s5);}
+  .mset .mg{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .mset .mg h4{font-size:14.5px;font-weight:800;}
+  .mset .mg ul{list-style:none;margin:11px 0 0;padding:0;}
+  .mset .mg li{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--line);line-height:1.4;}
+  .mset .mg li b{color:var(--green-deep);}
+
+  .nlist{list-style:none;margin:var(--s3) 0 0;padding:0;}
+  .nlist li{position:relative;font-size:14.5px;color:var(--ink-2);padding-left:20px;margin-bottom:9px;}
+  .nlist li::before{content:'';position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .oq{list-style:none;margin:var(--s3) 0 0;padding:0;}
+  .oq li{position:relative;font-size:14px;color:var(--ink-2);padding:11px 0 11px 26px;border-bottom:1px solid var(--line);}
+  .oq li::before{content:'?';position:absolute;left:4px;top:11px;font-family:var(--font-mono);font-weight:600;color:var(--thread);}
+
+  /* ---- prototype preview: a desktop workspace window (on the graphite slide) ---- */
+  .proto-stage{display:flex;justify-content:center;margin-top:var(--s5);}
+  .proto-preview{position:relative;display:block;width:620px;max-width:92vw;border:8px solid #0C1219;border-radius:16px;background:#0C1219;box-shadow:0 26px 56px rgba(0,0,0,.45);text-decoration:none;overflow:hidden;transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease);}
+  .proto-preview:hover{transform:translateY(-6px);box-shadow:0 34px 64px rgba(0,0,0,.55);}
+  .dp-screen{position:relative;border-radius:9px;overflow:hidden;background:#FBFBFA;aspect-ratio:16/10;display:flex;flex-direction:column;}
+  .dp-bar{height:34px;flex:none;display:flex;align-items:center;gap:9px;padding:0 12px;background:#fff;border-bottom:1px solid #E4E4E0;}
+  .dp-hex{width:17px;height:17px;flex:none;background:#E8590C;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:8px;font-weight:600;}
+  .dp-bar strong{font-size:11.5px;font-weight:700;color:#191919;letter-spacing:-.01em;}
+  .dp-tabs{margin-left:auto;display:flex;gap:3px;background:#F4F4F2;border-radius:999px;padding:2px;}
+  .dp-tabs i{font-style:normal;font-size:9px;font-family:var(--font-mono);letter-spacing:.06em;color:#8F8F87;padding:3px 9px;border-radius:999px;}
+  .dp-tabs i.on{background:#fff;color:#191919;border:1px solid #E4E4E0;}
+  .dp-main{flex:1;display:flex;min-height:0;}
+  .dp-rail{width:104px;flex:none;background:#F4F4F2;border-right:1px solid #E4E4E0;padding:10px 8px;display:flex;flex-direction:column;gap:7px;}
+  .dp-rail .r{height:9px;border-radius:4px;background:#E4E4E0;}
+  .dp-rail .r.a{background:#DDD9D3;width:82%;}
+  .dp-rail .r.b{width:66%;}
+  .dp-rail .r.c{width:74%;}
+  .dp-rail .active{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #E4E4E0;border-radius:8px;padding:6px;}
+  .dp-rail .active b{font-size:8px;font-weight:700;color:#191919;line-height:1.2;}
+  .dp-chat{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column;gap:9px;}
+  .dp-ask{align-self:flex-end;max-width:78%;background:#F4F4F2;border:1px solid #E4E4E0;border-radius:7px;padding:6px 9px;font-size:10px;color:#33332E;line-height:1.45;}
+  .dp-ans{display:flex;gap:8px;}
+  .dp-ans .dp-hex{margin-top:2px;}
+  .dp-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+  .dp-meta{font-family:var(--font-mono);font-size:8px;letter-spacing:.03em;color:#8F8F87;}
+  .dp-meta em{font-style:normal;color:#E8590C;}
+  .dp-text{font-size:10px;line-height:1.6;color:#33332E;}
+  .dp-text b{background:#FFF0E6;color:#191919;font-weight:700;padding:0 2px;border-radius:2px;}
+  .dp-src{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1px solid #E4E4E0;border-radius:6px;background:#fff;padding:4px 8px;font-family:var(--font-mono);font-size:8px;color:#33332E;}
+  .dp-input{margin-top:auto;display:flex;align-items:center;gap:7px;border:1px solid #E4E4E0;border-radius:7px;padding:6px 9px;background:#fff;}
+  .dp-input span{font-family:var(--font-mono);font-size:9px;color:#E8590C;}
+  .dp-input em{flex:1;font-style:normal;font-size:9.5px;color:#8F8F87;}
+  .dp-send{width:16px;height:16px;border-radius:4px;background:#191919;color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;}
+  .pp-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(12,18,25,.22),rgba(12,18,25,.55));transition:background var(--t-base);}
+  .proto-preview:hover .pp-overlay{background:linear-gradient(180deg,rgba(12,18,25,.06),rgba(12,18,25,.36));}
+  .pp-play{width:58px;height:58px;border-radius:50%;background:var(--marker);color:#4A3D00;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform var(--t-base) var(--ease);}
+  .pp-play svg{width:25px;height:25px;margin-left:3px;}
+  .proto-preview:hover .pp-play{transform:scale(1.09);}
+  .pp-btn{font-family:var(--font-display);font-weight:800;font-size:14.5px;color:#fff;background:rgba(12,18,25,.62);padding:9px 17px;border-radius:999px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+  .proto-cap{max-width:520px;text-align:center;font-size:13.5px;margin:var(--s5) auto 0;}
+
+  /* the hero loop strip */
+  .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:var(--s5);text-align:left;}
+  .loop .step-c{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:13px 14px;}
+  .loop .step-c span{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--marker);}
+  .loop .step-c p{font-size:12.5px;color:rgba(255,255,255,.82);margin-top:7px;line-height:1.45;}
+  @media(max-width:720px){.loop{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a on" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ============ SLIDE 00 · TITLE (charcoal) ============ -->
+<section class="slide dark bg-ink">
+  <div class="wrap">
+    <div class="cs">
+      <a class="cs-back" href="portfolio.html">← BACK TO PORTFOLIO</a>
+      <div style="margin-top:var(--s5);">
+        <span class="eyebrow y">CASE STUDY 02 · INTRA KNOWLEDGE AI</span>
+        <h1 class="display light reveal" style="margin-top:16px;">Every question costs <mark class="hl">two people</mark>.</h1>
+        <p class="cs-lead reveal" style="margin-top:16px;">An internal assistant for a 2,000-person company that answers only from approved documents, shows the source every time, and says "I don't know" instead of guessing. Self-directed — problem framing, prioritization, a risk model, and a prototype you can actually use.</p>
+
+        <div class="cs-meta reveal">
+          <div><div class="m-k">Role</div><div class="m-v">Product Manager (solo)</div></div>
+          <div><div class="m-k">Scope</div><div class="m-v">Problem framing · PRD · Prototype</div></div>
+          <div><div class="m-k">Timeframe</div><div class="m-v">2026 · self-directed</div></div>
+          <div><div class="m-k">Pilot team</div><div class="m-v">HR / People Ops</div></div>
+        </div>
+
+        <div class="flex reveal" style="margin-top:var(--s6);">
+          <a class="btn btn-primary" href="#prototype">Try the prototype ↓</a>
+          <a class="btn btn-ghost" href="#features">Jump to the three features →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 01 · PROBLEM (white) ============ -->
+<section class="slide bg-paper">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">01 / 07 · The problem</span>
+        <h2 class="slide-h">The information exists. Finding it doesn't.</h2>
+        <p class="slide-sub">Nobody searches. Everybody asks. And nothing gets written down.</p>
+      </div>
+      <div class="cs-body">
+        <p>Company knowledge lives scattered across shared folders, email threads, and internal systems. Faced with that, people don't search — <b>they ask a colleague</b>. Every question then consumes the time of two people, and the person being asked is usually senior. Because the answer is given in a DM and never recorded, the same question comes back next week from someone else.</p>
+        <p>It shows up in three shapes: new joiners and existing employees asking the <b>same HR policy questions</b> on repeat; technical teams blocked because the one person who knows is in another timezone — a 24-hour round trip for a one-line answer; and new joiners chasing seniors for access and product context they can't find themselves.</p>
+        <div class="cs-note">
+          <b>The assumption I made, and why it drove everything</b>
+          <p>2,000+ employees, already on Microsoft 365. So this ships as a <b>Microsoft Teams app</b>, not another portal people forget to open — with admin tabs for sources, access, and unanswered questions. If Teams can't support the data controls, the same backend serves a web interface instead.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 02 · USERS & JOBS (mint) ============ -->
+<section class="slide bg-mint">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">02 / 07 · Who it's for</span>
+        <h2 class="slide-h">Two users, one loop</h2>
+        <p class="slide-sub">The asker is the obvious user. The updater is the one who decides whether this survives past month two.</p>
+      </div>
+      <div class="cs-body">
+        <div class="who-grid">
+          <div class="who-card">
+            <span class="who-k">User 01 · Asker</span>
+            <h3>Every employee</h3>
+            <p>New joiners carry the highest volume — policies, documents, "where is the thing". Existing employees ask about policy edge cases and project context. They live in Teams already, so the assistant meets them there.</p>
+          </div>
+          <div class="who-card">
+            <span class="who-k">User 02 · Knowledge updater</span>
+            <h3>HR Operations Lead</h3>
+            <p>Owns whether the answers stay true. Gets a separate admin surface: connect sources, mark the current version of a document, restrict topics, and work the queue of questions the assistant couldn't answer.</p>
+          </div>
+        </div>
+        <p style="margin-top:var(--s5);">Between them, four things have to get fixed:</p>
+        <ul class="cs-list">
+          <li><b>Findability</b> — surfacing documents that already exist</li>
+          <li><b>Version control</b> — the current version, not the 2024 one</li>
+          <li><b>Latency</b> — an answer when the expert is asleep</li>
+          <li><b>Efficiency</b> — fewer repeat requests to senior staff</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 03 · FEATURES (board grid) ============ -->
+<section class="slide bg-board" id="features">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">03 / 07 · The core</span>
+        <h2 class="slide-h">Three features, each earning trust</h2>
+        <p class="slide-sub">This product's currency isn't answers. It's whether people believe the answers.</p>
+      </div>
+
+      <div class="pair">
+        <div class="pane">
+          <span class="pill prob">Problem 01</span>
+          <h3>An assistant that sounds right is worse than none</h3>
+          <p>A general chatbot pointed at company data will answer confidently from its training data when the documents don't cover something. The user has no way to tell the two apart — and no way to check.</p>
+          <span class="who"><b>Hurts most:</b> the new joiner, who has no baseline to sanity-check the answer against.</span>
+        </div>
+        <div class="pane">
+          <span class="pill sol">My solution</span>
+          <ul>
+            <li>Every answer cites the document, the section, and when it was last updated</li>
+            <li>The exact quoted passage is shown, not just a filename</li>
+            <li>Superseded versions are excluded from answers and labelled when shown</li>
+            <li>Strict in-context learning — approved documents only, never general knowledge</li>
+          </ul>
+          <span class="trade"><b>Trade-off:</b> citations cost screen space and make short answers longer. Worth it — verifiability <i>is</i> the feature.</span>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="pane">
+          <span class="pill prob">Problem 02</span>
+          <h3>No knowledge base is complete</h3>
+          <p>There will always be a question the documents don't answer. Guessing at that moment is exactly how trust dies — and a dead end sends the user straight back to DMing a colleague, which is the behaviour we came to fix.</p>
+          <span class="who"><b>Hurts most:</b> the product itself. A dead end teaches people the tool doesn't work.</span>
+        </div>
+        <div class="pane">
+          <span class="pill sol">My solution</span>
+          <ul>
+            <li>Below a confidence threshold, the assistant declines instead of guessing</li>
+            <li>One click escalates the question to HR, carrying the original wording</li>
+            <li>A human answers, an admin approves it, and it's saved for everyone</li>
+            <li>The next person to ask gets it instantly</li>
+          </ul>
+          <span class="trade"><b>Trade-off:</b> chose "I don't know" over a plausible answer — and turned the gap into the mechanism that fills itself.</span>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="pane">
+          <span class="pill prob">Problem 03</span>
+          <h3>Content rots, and not everything should be answerable</h3>
+          <p>Policies get replaced but the old file stays in the folder. Some topics — salary bands, visa cases, exit terms — shouldn't be answered by a bot at all, even when the document exists.</p>
+          <span class="who"><b>Hurts most:</b> the HR lead, who is accountable for a wrong or leaked answer.</span>
+        </div>
+        <div class="pane">
+          <span class="pill sol">My solution</span>
+          <ul>
+            <li>Admin console to connect sources and mark the authoritative version</li>
+            <li>Review-overdue flags on documents untouched for 12+ months</li>
+            <li>Restricted topics that route to a <i>named person</i>, not to silence</li>
+            <li>Full logging: questions, answers, feedback, and failures</li>
+          </ul>
+          <span class="trade"><b>Trade-off:</b> a restricted topic still gives the user a next step. A refusal with no route is just a wall.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 04 · PRIORITIES (butter) ============ -->
+<section class="slide bg-butter">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">04 / 07 · Prioritization</span>
+        <h2 class="slide-h">A chain first, then a ranked list</h2>
+        <p class="slide-sub">Phase 1 isn't a priority stack — it's a sequence where a missing link means nothing ships.</p>
+      </div>
+      <div class="cs-body">
+        <p>Document ingestion → information retrieval → response generation → source attribution → activity logging. You don't rank these against each other. If any one is missing, nothing works. Build all five, <b>in that order</b>. Only Phase 2 is a genuine ranking, by reach against build effort.</p>
+        <table class="ptable">
+          <thead><tr><th>Capability</th><th>Why it sits there</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr><td><span class="step">01</span>Document ingestion</td><td>Nothing to answer from without it</td><td><span class="tag tag-chain">CHAIN</span></td></tr>
+            <tr><td><span class="step">02</span>Information retrieval</td><td>Ingestion is dead weight unless it's findable</td><td><span class="tag tag-chain">CHAIN</span></td></tr>
+            <tr><td><span class="step">03</span>Response generation</td><td>Retrieval alone is just search</td><td><span class="tag tag-chain">CHAIN</span></td></tr>
+            <tr><td><span class="step">04</span>Source attribution</td><td>Without it, the answer isn't verifiable</td><td><span class="tag tag-chain">CHAIN</span></td></tr>
+            <tr><td><span class="step">05</span>Activity logging</td><td>No log, no way to prove accuracy or improve</td><td><span class="tag tag-chain">CHAIN</span></td></tr>
+            <tr><td><span class="step">06</span>Admin sourcing &amp; roles</td><td>Highest reach in Phase 2 — keeps answers true</td><td><span class="tag tag-p1">P1</span></td></tr>
+            <tr><td><span class="step">07</span>Conversational interface</td><td>Big reach, but the backend has to be right first</td><td><span class="tag tag-p1">P1</span></td></tr>
+            <tr><td><span class="step">08</span>Uncertainty &amp; escalation</td><td>Narrower reach, highest effort — but it compounds</td><td><span class="tag tag-p2">P2</span></td></tr>
+            <tr><td><span class="step">—</span>Teams as the surface</td><td>Meets 2,000 people where they already are</td><td><span class="tag tag-fd">FOUNDATION</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="cs-note">
+          <b>Why HR / People Ops goes first</b>
+          <p>I ranked six candidate pilot teams (HR, tech, IT, finance, sales &amp; marketing, support) and started with HR for three reasons: its content is <b>meant to be readable by everyone</b>, so no access modelling blocks the pilot; success is <b>measurable against a baseline that already exists</b> — the HR shared inbox; and each policy has <b>one authoritative version and one owner</b>, so "which document is right" has an answer.</p>
+        </div>
+
+        <div class="cs-note">
+          <b>Deliberately out of V1</b>
+          <p><b>No actions.</b> The assistant is strictly informational — it won't apply for leave, raise tickets, or update records. It also starts on manual upload rather than live drive sync, and one team rather than the whole company. Every one of those adds surface area without moving the thing that decides this product's fate: whether the first answer someone gets is right.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 05 · PROTOTYPE (graphite) ============ -->
+<section class="slide dark bg-graphite" id="prototype">
+  <div class="wrap">
+    <div class="cs reveal" style="text-align:center;">
+      <div class="slide-head" style="display:inline-block;">
+        <span class="slide-kicker" style="justify-content:center;">05 / 07 · Playable</span>
+        <h2 class="slide-h">Try the prototype</h2>
+        <p class="slide-sub" style="margin-left:auto;margin-right:auto;">Both sides of the product — the employee chat and the admin console — in one clickable demo.</p>
+      </div>
+
+      <div class="proto-stage">
+        <a class="proto-preview" href="intra-knowledge-ai-prototype-standalone.html" target="_blank" rel="noopener" aria-label="Open the Intra Knowledge AI prototype in a new tab">
+          <div class="dp-screen" aria-hidden="true">
+            <div class="dp-bar">
+              <span class="dp-hex">K</span>
+              <strong>PeopleTech Workspace</strong>
+              <span class="dp-tabs"><i class="on">EMPLOYEE</i><i>ADMIN</i></span>
+            </div>
+            <div class="dp-main">
+              <div class="dp-rail">
+                <div class="active"><span class="dp-hex">K</span><b>Intra<br>Knowledge AI</b></div>
+                <div class="r a"></div><div class="r b"></div><div class="r c"></div><div class="r b"></div>
+              </div>
+              <div class="dp-chat">
+                <div class="dp-ask">How much notice do I need to give when resigning?</div>
+                <div class="dp-ans">
+                  <span class="dp-hex">K</span>
+                  <div class="dp-col">
+                    <div class="dp-meta">answered from 3 sources · confidence high · <em>entity: india</em></div>
+                    <div class="dp-text">Your notice period is <b>60 days</b> from the date of written resignation. This applies to the India entity — employees on the US entity serve a 2-week notice.</div>
+                    <span class="dp-src">sources (3) ⌄</span>
+                  </div>
+                </div>
+                <div class="dp-input"><span>›</span><em>Ask about policies, processes, or documents…</em><i class="dp-send">↑</i></div>
+              </div>
+            </div>
+          </div>
+          <div class="pp-overlay">
+            <span class="pp-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="pp-btn">Let's see the prototype</span>
+          </div>
+        </a>
+      </div>
+
+      <p class="proto-cap">Opens in a new tab. Ask about <b>notice periods</b>, <b>relocation</b>, <b>leave carry-forward</b>, or <b>salary bands</b> — then ask about a <b>sabbatical</b> and watch what happens when it doesn't know.</p>
+
+      <div class="loop">
+        <div class="step-c"><span>STEP 01</span><p>Employee asks about sabbatical leave. The assistant refuses — no approved source.</p></div>
+        <div class="step-c"><span>STEP 02</span><p>One click sends the question to HR Operations, wording intact.</p></div>
+        <div class="step-c"><span>STEP 03</span><p>Switch to Admin. The question is top of the unanswered queue. Draft, approve, publish.</p></div>
+        <div class="step-c"><span>STEP 04</span><p>Back as an employee, ask again. Now it answers — citing the document that didn't exist a minute ago.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 06 · METRICS (mint) ============ -->
+<section class="slide bg-mint">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">06 / 07 · Success metrics</span>
+        <h2 class="slide-h">How we'd know it worked</h2>
+        <p class="slide-sub">Targets tied to the four problems — not results.</p>
+      </div>
+      <div class="cs-body">
+        <p>This is a case study, not a live deployment, so I won't invent outcome data. These are the targets I'd hold a 10-week HR pilot to:</p>
+        <div class="mset">
+          <div class="mg"><h4>Automated resolution</h4><ul>
+            <li><b>60%+</b> of questions resolved with no human involved</li>
+            <li>Escalations answered within <b>1 working day</b></li>
+          </ul></div>
+          <div class="mg"><h4>Repeat questions</h4><ul>
+            <li>HR shared-inbox volume down <b>30%</b> vs the pre-launch baseline</li>
+            <li>Baseline captured <b>before</b> launch, not reconstructed after</li>
+          </ul></div>
+          <div class="mg"><h4>Retention</h4><ul>
+            <li><b>45%+</b> of users return in week 4</li>
+            <li>Retention, not usage — one-time novelty proves nothing</li>
+          </ul></div>
+          <div class="mg"><h4>Accuracy</h4><ul>
+            <li><b>90%+</b> on a weekly test set drawn from 12 months of real Q&amp;A</li>
+            <li>Plus manual spot-checks of live answers by the HR team</li>
+          </ul></div>
+        </div>
+        <div class="cs-note">
+          <b>The metric I'd watch hardest</b>
+          <p>Accuracy — because it's the only one that leads. Resolution rate and inbox volume can both look healthy for a few weeks <i>after</i> accuracy has already started slipping, and by the time they move, trust is gone.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 07 · RISK & WHAT'S NEXT (blush) ============ -->
+<section class="slide bg-blush">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">07 / 07 · Risk &amp; what's next</span>
+        <h2 class="slide-h">The one risk that kills this</h2>
+        <p class="slide-sub">Confident hallucination. Everything else is a delay; this one is fatal.</p>
+      </div>
+      <div class="cs-body">
+        <p>AI is very good at sounding certain while being wrong, and trust here is <b>one-directional</b>. One wrong answer about notice period or PF costs more than fifty right ones buy, because people remember the miss. Once someone gets burned they go back to messaging a colleague. Usage drops, you lose the feedback that would have improved the product, and it dies quietly at 12% adoption. <b>There is no second launch.</b></p>
+        <div class="cs-note warn">
+          <b>How I'd manage it</b>
+          <p>Answer only from approved documents, never from general knowledge. Set the confidence threshold high enough that the assistant admits uncertainty rather than guesses. Make escalation one click so a refusal still ends in an answer. Test weekly against historical Q&amp;A. And keep sensitive topics out of the bot's hands entirely.</p>
+        </div>
+        <p style="margin-top:var(--s5);"><b>What's next:</b></p>
+        <ul class="nlist">
+          <li>Interview five recent joiners before locking the refusal copy — right now the tone is my judgment, not tested.</li>
+          <li>Instrument the HR shared-inbox baseline <i>before</i> anything ships, or the headline metric is unprovable.</li>
+          <li>Expand to the tech team only after accuracy holds above target for four consecutive weeks.</li>
+        </ul>
+        <p style="margin-top:var(--s5);"><b>Open questions still on the wall:</b></p>
+        <ul class="oq">
+          <li>Once the assistant publishes an answer, who owns it when the policy changes?</li>
+          <li>Should a document that's gone unreviewed for 12 months stop being answerable, or just be flagged?</li>
+          <li>Does one-click escalation survive the tech team, where there's no single shared inbox to land in?</li>
+          <li>How much "I don't know" will people tolerate before they stop asking altogether?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSE (charcoal) ============ -->
+<section class="slide dark bg-ink" style="padding:var(--s8) 0;">
+  <div class="wrap" style="text-align:center;">
+    <p class="cs-lead reveal" style="margin:0 auto;max-width:40ch;">Want to go deeper, or talk through the calls?</p>
+    <div class="flex reveal" style="justify-content:center;margin-top:var(--s5);">
+      <a class="btn btn-primary" href="intra-knowledge-ai-prototype-standalone.html" target="_blank" rel="noopener">Open the prototype ↗</a>
+      <a class="btn btn-secondary" href="contact.html">Get in touch</a>
+      <a class="btn btn-ghost" href="portfolio.html">← All case studies</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
