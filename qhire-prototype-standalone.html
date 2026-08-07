@@ -308,6 +308,33 @@ document.addEventListener('DOMContentLoaded', async function() {
     // createElement so they execute, awaiting onload for src scripts to
     // preserve ordering (React before ReactDOM before Babel before text/babel).
     const doc = new DOMParser().parseFromString(template, 'text/html');
+    // ── boot overlay ─────────────────────────────────────────────────────────
+    // replaceWith() below tears down the splash, and the template it swaps in
+    // is raw markup: bindings and unstyled chrome paint for a frame or two
+    // before the runtime renders over them. Carry the same splash into the new
+    // document so that gap is never visible.
+    var __thumb = document.getElementById('__bundler_thumbnail');
+    var __bg = '#faf9f5';
+    try { if (__thumb) __bg = getComputedStyle(__thumb).backgroundColor || __bg; } catch (e) {}
+    var __bootCss = doc.createElement('style');
+    __bootCss.textContent =
+      '#__boot{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;' +
+      'justify-content:center;background:' + __bg + ';transition:opacity .3s ease}' +
+      '#__boot.__out{opacity:0;pointer-events:none}' +
+      '#__boot svg{width:100%;height:100%;object-fit:contain}' +
+      '#__boot_bar{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);width:132px;' +
+      'height:3px;border-radius:3px;background:rgba(0,0,0,.09);overflow:hidden}' +
+      '#__boot_bar i{display:block;width:38%;height:100%;border-radius:3px;' +
+      'background:rgba(0,0,0,.32);animation:__bootslide 1.05s cubic-bezier(.4,0,.2,1) infinite}' +
+      '@keyframes __bootslide{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}' +
+      '@media (prefers-reduced-motion:reduce){#__boot_bar i{animation:none;width:100%}' +
+      '#__boot{transition:none}}';
+    doc.head.appendChild(__bootCss);
+    var __boot = doc.createElement('div');
+    __boot.id = '__boot';
+    __boot.setAttribute('aria-hidden', 'true');
+    __boot.innerHTML = (__thumb ? __thumb.innerHTML : '') + '<div id="__boot_bar"><i></i></div>';
+    doc.body.appendChild(__boot);
     document.documentElement.replaceWith(doc.documentElement);
 
     // Resolve page-frame markers: mint this document's own blob for each
@@ -358,6 +385,38 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (window.Babel && typeof window.Babel.transformScriptTags === 'function') {
       window.Babel.transformScriptTags();
     }
+    // ── reveal ─────────────────────────────────────────────────────────────
+    // Drop the overlay once the runtime has painted. Primary signal is the DOM
+    // going quiet after it starts rendering; the leftover-bindings check gates
+    // that (some templates carry bindings only in attributes, so it can never
+    // be the trigger on its own). A hard timeout backs both up — the loader
+    // must never be able to trap anyone behind it.
+    (function () {
+      var boot = document.getElementById('__boot');
+      if (!boot) return;
+      var done = false, obs = null, quiet, idle, hard;
+      function rendered() {
+        try { return (document.body.innerText || '').indexOf('{{') < 0; } catch (e) { return true; }
+      }
+      function reveal() {
+        if (done) return;
+        done = true;
+        clearTimeout(quiet); clearTimeout(idle); clearTimeout(hard);
+        if (obs) { try { obs.disconnect(); } catch (e) {} }
+        boot.className = '__out';
+        setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 340);
+      }
+      try {
+        obs = new MutationObserver(function () {
+          clearTimeout(idle);
+          clearTimeout(quiet);
+          quiet = setTimeout(function () { if (rendered()) reveal(); }, 160);
+        });
+        obs.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      } catch (e) {}
+      idle = setTimeout(function () { if (rendered()) reveal(); }, 800);
+      hard = setTimeout(reveal, 3500);
+    })();
   } catch (err) {
     setStatus('Error unpacking: ' + err.message);
     console.error('Bundle unpack error:', err);
