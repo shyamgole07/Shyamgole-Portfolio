@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#232A33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23FFD23F'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23232A33' font-family='cursive'%3Es.%3C/text%3E%3C/svg%3E">
+<title>Qhire — The AI screens, only a human rejects · Shyam Gole</title>
+<meta name="description" content="A product case study: an AI recruitment assistant that runs the first screening call and hands the recruiter evidence, not a score — with a playable prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* =========================================================
+     QHIRE CASE STUDY — same "deck on one scroll" architecture
+     as Ridezei and Intra Knowledge AI
+     ========================================================= */
+  .slide{padding:var(--s9) 0;position:relative;}
+  .slide .cs{max-width:760px;margin:0 auto;}
+  .cs p{color:var(--ink-2);}
+
+  /* slide backgrounds */
+  .bg-paper{background:var(--paper);}
+  .bg-mint{background:#E8F5EF;}
+  .bg-butter{background:#FBF5D6;}
+  .bg-blush{background:#FCEDF0;}
+  .bg-lav{background:#F1EFFA;}
+  .bg-board{background:var(--board);background-image:radial-gradient(rgba(35,42,51,.10) 1px,transparent 1px);background-size:20px 20px;}
+  .bg-ink{background:var(--ink);}
+  .bg-plum{background:#221E33;}
+
+  /* consistent slide header */
+  .slide-head{margin-bottom:var(--s6);}
+  .slide-kicker{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--green-deep);display:inline-flex;align-items:center;gap:9px;}
+  .slide-kicker::before{content:'';width:22px;height:2px;background:currentColor;border-radius:2px;}
+  .slide-h{font-size:clamp(27px,3.6vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin-top:14px;}
+  .slide-sub{font-size:16px;color:var(--ink-2);margin-top:8px;max-width:52ch;}
+  .cs-body p + p{margin-top:var(--s4);}
+  .cs-body b{color:var(--ink);}
+
+  /* dark-slide text treatment */
+  .slide.dark .slide-h,.slide.dark .cs-body b,.slide.dark .m-v{color:#fff;}
+  .slide.dark .slide-kicker{color:var(--marker);}
+  .slide.dark .slide-sub,.slide.dark .cs-body p,.slide.dark .cs-lead,.slide.dark .proto-cap{color:rgba(255,255,255,.80);}
+  .slide.dark .proto-cap b{color:#fff;}
+  .slide.dark .cs-meta{border-color:rgba(255,255,255,.18);}
+  .slide.dark .m-k{color:rgba(255,255,255,.6);}
+  .slide.dark .btn-ghost{color:rgba(255,255,255,.82);}
+  .slide.dark .btn-ghost:hover{color:#fff;background:rgba(255,255,255,.12);}
+
+  /* header slide */
+  .cs-lead{font-size:18.5px;color:rgba(255,255,255,.82);line-height:1.6;}
+  .cs-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s4);margin-top:var(--s6);border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);padding:var(--s5) 0;}
+  .cs-meta .m-k{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+  .cs-meta .m-v{font-size:14px;font-weight:600;color:#fff;margin-top:5px;}
+  .cs-back{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.7);text-decoration:none;}
+  .cs-back:hover{color:#fff;}
+  .display.light{color:#fff;}
+
+  /* feature list */
+  .cs-list{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px;}
+  .cs-list li{position:relative;font-size:14px;color:var(--ink-2);padding:9px 12px 9px 30px;background:var(--paper);border:1px solid var(--line);border-radius:8px;}
+  .cs-list li::before{content:'✓';position:absolute;left:12px;top:9px;color:var(--green);font-weight:700;}
+  .cs-list li b{color:var(--ink);}
+
+  /* PROBLEM → SOLUTION pair */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--s5);}
+  .pane{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .pill{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;}
+  .pill.prob{background:#FCE7E7;color:#9a2b2b;}
+  .pill.sol{background:var(--note-g);color:var(--note-g-ink);}
+  .pane h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;margin-top:11px;}
+  .pane p{font-size:13.5px;color:var(--ink-2);margin-top:9px;}
+  .pane .who{display:block;font-size:12.5px;color:var(--ink-2);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);}
+  .pane .who b{color:var(--ink);}
+  .pane ul{list-style:none;margin:11px 0 0;padding:0;}
+  .pane li{position:relative;font-size:13.5px;color:var(--ink);padding-left:19px;margin-bottom:8px;line-height:1.45;}
+  .pane li::before{content:'';position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .pane .trade{display:block;font-size:12.5px;color:var(--ink-2);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);}
+  .pane .trade b{color:var(--ink);font-weight:700;}
+  @media(max-width:620px){.pair{grid-template-columns:1fr;}}
+
+  /* callout */
+  .cs-note{border-left:3px solid var(--green);background:var(--paper);border-radius:0 10px 10px 0;padding:16px 18px;margin-top:var(--s5);box-shadow:var(--sh-card);}
+  .cs-note b{display:block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep);margin-bottom:6px;}
+  .cs-note p{font-size:14px;color:var(--ink-2);margin:0;}
+  .cs-note.warn{border-left-color:var(--thread);}
+  .cs-note.warn b{color:#9a2b2b;}
+
+  /* tables */
+  .ptable{width:100%;border-collapse:collapse;margin-top:var(--s4);font-size:13.5px;border-radius:var(--r-card);border:1px solid var(--line);overflow:hidden;background:var(--paper);}
+  .ptable th{text-align:left;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);background:rgba(35,42,51,.05);padding:11px 14px;font-weight:500;}
+  .ptable td{padding:11px 14px;border-top:1px solid var(--line);color:var(--ink-2);}
+  .ptable td:first-child{color:var(--ink);font-weight:600;}
+  .ptable .num{font-family:var(--font-mono);font-size:12.5px;color:var(--ink);white-space:nowrap;}
+  .ptable tr.hot td{background:#FFF9E3;}
+  .ptable tr.hot td:first-child{color:var(--ink);}
+  .tag{display:inline-block;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.05em;padding:3px 8px;border-radius:var(--r-tag);white-space:nowrap;}
+  .tag-p0{background:var(--thread);color:#fff;}
+  .tag-p1{background:var(--note-y);color:var(--note-y-ink);}
+  .tag-p2{background:var(--board);color:var(--ink-2);}
+  .tag-fd{background:var(--ink);color:#fff;}
+  @media(max-width:560px){.ptable{display:block;overflow-x:auto;white-space:nowrap;}}
+
+  /* hours bar chart */
+  .hours{margin-top:var(--s4);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .hrow{display:grid;grid-template-columns:210px 1fr 58px;align-items:center;gap:14px;padding:7px 0;}
+  .hrow .hk{font-size:13.5px;color:var(--ink-2);}
+  .hrow.big .hk{color:var(--ink);font-weight:600;}
+  .hbar{height:10px;border-radius:3px;background:var(--board);}
+  .hbar i{display:block;height:10px;border-radius:3px;background:var(--green);}
+  .hrow.big .hbar i{background:var(--thread);}
+  .hrow .hv{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-2);text-align:right;}
+  .hrow.big .hv{color:var(--ink);font-weight:500;}
+  @media(max-width:560px){.hrow{grid-template-columns:130px 1fr 48px;gap:10px;}.hrow .hk{font-size:12.5px;}}
+
+  /* user stories */
+  .stories{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:var(--s5);}
+  .story{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .story .sid{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep);}
+  .story h3{font-size:15.5px;font-weight:800;line-height:1.3;margin-top:9px;font-family:var(--font-note);}
+  .story p{font-size:13.5px;color:var(--ink-2);margin-top:10px;}
+  .story .ac{display:block;font-size:12.5px;color:var(--ink-2);margin-top:12px;padding-top:11px;border-top:1px solid var(--line);}
+  .story .ac b{color:var(--ink);}
+  @media(max-width:620px){.stories{grid-template-columns:1fr;}}
+
+  /* numbered flow */
+  .flow{list-style:none;counter-reset:f;margin:var(--s4) 0 0;padding:0;}
+  .flow li{position:relative;counter-increment:f;padding:11px 0 11px 42px;font-size:14.5px;color:var(--ink-2);border-bottom:1px solid var(--line);}
+  .flow li::before{content:counter(f,decimal-leading-zero);position:absolute;left:0;top:11px;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--green-deep);}
+  .flow li b{color:var(--ink);}
+  .flow li.human{background:var(--note-y);border-radius:8px;border-bottom:0;padding-left:42px;margin-top:10px;color:var(--note-y-ink);}
+  .flow li.human::before{color:var(--note-y-ink);left:12px;}
+
+  /* metrics */
+  .mset{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:var(--s5);}
+  .mset .mg{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--sh-card);}
+  .mset .mg h4{font-size:14.5px;font-weight:800;}
+  .mset .mg ul{list-style:none;margin:11px 0 0;padding:0;}
+  .mset .mg li{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--line);line-height:1.4;}
+  .mset .mg li b{color:var(--green-deep);}
+
+  .nlist{list-style:none;margin:var(--s3) 0 0;padding:0;}
+  .nlist li{position:relative;font-size:14.5px;color:var(--ink-2);padding-left:20px;margin-bottom:9px;}
+  .nlist li::before{content:'';position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .oq{list-style:none;margin:var(--s3) 0 0;padding:0;}
+  .oq li{position:relative;font-size:14px;color:var(--ink-2);padding:11px 0 11px 26px;border-bottom:1px solid var(--line);}
+  .oq li::before{content:'?';position:absolute;left:4px;top:11px;font-family:var(--font-mono);font-weight:600;color:var(--thread);}
+
+  /* before / after */
+  .ba{width:100%;border-collapse:collapse;margin-top:var(--s4);font-size:13.5px;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--paper);}
+  .ba th{text-align:left;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);background:rgba(35,42,51,.05);padding:11px 14px;font-weight:500;}
+  .ba td{padding:12px 14px;border-top:1px solid var(--line);color:var(--ink-2);vertical-align:top;}
+  .ba td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;}
+  .ba td.aft{color:var(--ink);}
+  @media(max-width:560px){.ba{display:block;overflow-x:auto;}}
+
+  /* ---- prototype preview: the Qhire desktop app ---- */
+  .proto-stage{display:flex;justify-content:center;margin-top:var(--s5);}
+  .proto-preview{position:relative;display:block;width:640px;max-width:92vw;border:8px solid #14111F;border-radius:16px;background:#14111F;box-shadow:0 26px 56px rgba(0,0,0,.45);text-decoration:none;overflow:hidden;transition:transform var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease);}
+  .proto-preview:hover{transform:translateY(-6px);box-shadow:0 34px 64px rgba(0,0,0,.55);}
+  .qp-screen{position:relative;border-radius:9px;overflow:hidden;background:linear-gradient(160deg,#FAFAFC,#F3F2FA);aspect-ratio:16/10;display:flex;}
+  .qp-side{width:112px;flex:none;background:rgba(255,255,255,.6);padding:11px 9px;display:flex;flex-direction:column;gap:6px;}
+  .qp-brand{display:flex;align-items:center;gap:6px;margin-bottom:5px;}
+  .qp-blob{width:15px;height:15px;flex:none;background:linear-gradient(135deg,#7C6FD9,#9D8FE8);border-radius:50% 45% 55% 50%/55% 50% 50% 45%;}
+  .qp-brand b{font-size:9px;font-weight:600;color:#1E1B2E;}
+  .qp-nav{height:9px;border-radius:4px;background:#E9E7F2;}
+  .qp-nav.on{background:#fff;box-shadow:0 2px 6px rgba(94,84,142,.14);width:88%;}
+  .qp-nav.a{width:74%;}.qp-nav.b{width:64%;}.qp-nav.c{width:80%;}
+  .qp-main{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .qp-top{height:30px;flex:none;background:rgba(255,255,255,.8);display:flex;align-items:center;gap:8px;padding:0 12px;box-shadow:0 1px 6px rgba(94,84,142,.07);}
+  .qp-top b{font-size:10px;font-weight:600;color:#1E1B2E;}
+  .qp-top span{font-size:8.5px;color:#9B96B0;}
+  .qp-av{margin-left:auto;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#7C6FD9,#9D8FE8);color:#fff;font-size:6.5px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+  .qp-body{flex:1;padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-height:0;}
+  .qp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .qp-stat{background:#fff;border-radius:9px;box-shadow:0 3px 10px rgba(94,84,142,.10);padding:8px 10px;}
+  .qp-stat span{display:block;font-size:6.5px;letter-spacing:.08em;text-transform:uppercase;color:#9B96B0;}
+  .qp-stat b{display:block;font-size:17px;font-weight:600;color:#5E4E8E;line-height:1.15;margin-top:1px;}
+  .qp-card{background:#fff;border-radius:10px;box-shadow:0 3px 10px rgba(94,84,142,.10);padding:10px 12px;flex:1;min-height:0;}
+  .qp-h{display:flex;align-items:center;gap:7px;}
+  .qp-h b{font-size:9.5px;font-weight:600;color:#1E1B2E;}
+  .qp-h i{font-style:normal;font-size:7.5px;color:#9B96B0;}
+  .qp-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #F5F4FA;}
+  .qp-row:first-of-type{border-top:0;padding-top:9px;}
+  .qp-ini{width:18px;height:18px;flex:none;border-radius:50%;background:#F3F1FB;color:#5E4E8E;font-size:6.5px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+  .qp-nm{min-width:0;}
+  .qp-nm b{display:block;font-size:8.5px;font-weight:500;color:#1E1B2E;}
+  .qp-nm span{display:block;font-size:7px;color:#9B96B0;}
+  .qp-tag{margin-left:auto;border-radius:999px;padding:2px 7px;font-size:6.5px;font-weight:500;white-space:nowrap;}
+  .qp-tag.g{background:#EAF7F0;color:#2E9E6B;}
+  .qp-tag.p{background:#F3F1FB;color:#5E4E8E;}
+  .qp-tag.y{background:#FBF4E7;color:#C98A2D;}
+  .qp-sc{font-size:11px;font-weight:600;color:#5E4E8E;width:20px;text-align:right;}
+  .qp-quote{margin-top:8px;background:#F3F1FB;border-radius:8px;padding:7px 9px;font-size:7.5px;line-height:1.6;color:#403A57;}
+  .pp-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,rgba(20,17,31,.22),rgba(20,17,31,.55));transition:background var(--t-base);}
+  .proto-preview:hover .pp-overlay{background:linear-gradient(180deg,rgba(20,17,31,.06),rgba(20,17,31,.36));}
+  .pp-play{width:58px;height:58px;border-radius:50%;background:var(--marker);color:#4A3D00;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform var(--t-base) var(--ease);}
+  .pp-play svg{width:25px;height:25px;margin-left:3px;}
+  .proto-preview:hover .pp-play{transform:scale(1.09);}
+  .pp-btn{font-family:var(--font-display);font-weight:800;font-size:14.5px;color:#fff;background:rgba(20,17,31,.62);padding:9px 17px;border-radius:999px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);}
+  .proto-cap{max-width:520px;text-align:center;font-size:13.5px;margin:var(--s5) auto 0;}
+
+  /* prototype tour strip */
+  .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:var(--s5);text-align:left;}
+  .loop .step-c{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:13px 14px;}
+  .loop .step-c span{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--marker);}
+  .loop .step-c p{font-size:12.5px;color:rgba(255,255,255,.82);margin-top:7px;line-height:1.45;}
+  @media(max-width:720px){.loop{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">shyam.</a>
+    <span class="nav-spacer"></span>
+    <div class="nav-links flex" style="gap:18px;">
+      <a class="nav-a" href="index.html">Home</a>
+      <a class="nav-a on" href="portfolio.html">Portfolio</a>
+      <a class="nav-a" href="resume.html">Resume</a>
+      <a class="nav-a" href="ai.html">AI</a>
+      <a class="nav-a" href="contact.html">Contact</a>
+    </div>
+    <button class="nav-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="resume.html">Resume</a>
+  <a href="ai.html">AI</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- ============ SLIDE 00 · TITLE (charcoal) ============ -->
+<section class="slide dark bg-ink">
+  <div class="wrap">
+    <div class="cs">
+      <a class="cs-back" href="portfolio.html">← BACK TO PORTFOLIO</a>
+      <div style="margin-top:var(--s5);">
+        <span class="eyebrow y">CASE STUDY 03 · QHIRE</span>
+        <h1 class="display light reveal" style="margin-top:16px;">The AI screens. Only a human <mark class="hl">rejects</mark>.</h1>
+        <p class="cs-lead reveal" style="margin-top:16px;">An AI recruitment assistant that makes the first screening call and hands the recruiter what the candidate actually said — quotes, not a score. Problem framing, prioritization, an AI feature design with guardrails, and a prototype you can use.</p>
+
+        <div class="cs-meta reveal">
+          <div><div class="m-k">Role</div><div class="m-v">Product Manager (solo)</div></div>
+          <div><div class="m-k">Scope</div><div class="m-v">PRD · AI feature design · Prototype</div></div>
+          <div><div class="m-k">Timeframe</div><div class="m-v">2026 · self-directed</div></div>
+          <div><div class="m-k">Market</div><div class="m-v">India · enterprise TA</div></div>
+        </div>
+
+        <div class="flex reveal" style="margin-top:var(--s6);">
+          <a class="btn btn-primary" href="#prototype">Try the prototype ↓</a>
+          <a class="btn btn-ghost" href="#ai">Jump to the AI design →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 01 · PROBLEM (white) ============ -->
+<section class="slide bg-paper">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">01 / 07 · The problem</span>
+        <h2 class="slide-h">Two tasks eat 28 of a recruiter's 45-hour week</h2>
+        <p class="slide-sub">And only about four of those hours go to the part that actually needs a human.</p>
+      </div>
+      <div class="cs-body">
+        <p>Recruiters spend most of the week on repetitive work — screening resumes, making first screening calls, coordinating interviews, chasing status. That caps how many roles one recruiter can carry. Roles stay open around <b>45 days</b>, cost per hire climbs, and most applicants never hear anything at all.</p>
+
+        <div class="hours">
+          <div class="hrow big"><span class="hk">Interview coordination</span><span class="hbar"><i style="width:100%"></i></span><span class="hv">17 hrs</span></div>
+          <div class="hrow big"><span class="hk">First screening calls</span><span class="hbar"><i style="width:65%"></i></span><span class="hv">11 hrs</span></div>
+          <div class="hrow"><span class="hk">Resume screening</span><span class="hbar"><i style="width:29%"></i></span><span class="hv">5 hrs</span></div>
+          <div class="hrow"><span class="hk">Sourcing and outreach</span><span class="hbar"><i style="width:24%"></i></span><span class="hv">4 hrs</span></div>
+          <div class="hrow"><span class="hk">Status updates</span><span class="hbar"><i style="width:24%"></i></span><span class="hv">4 hrs</span></div>
+          <div class="hrow"><span class="hk">Interviews &amp; hiring decisions</span><span class="hbar"><i style="width:24%"></i></span><span class="hv">4 hrs</span></div>
+        </div>
+
+        <p style="margin-top:var(--s5);"><b>Who's affected:</b> recruiters and HR as primary users; candidates and panel interviewers as secondary. The buyer is the Head of TA, with CHRO, IT &amp; Security, Legal, Finance and the incumbent ATS vendor all in the room.</p>
+
+        <div class="cs-note">
+          <b>The assumptions I made</b>
+          <p>A sellable enterprise product, not an internal tool. A mid-to-large in-house TA team — roughly <b>1,200 hires a year across 30 recruiters</b>. The customer already runs an ATS, so we connect by API rather than replace it. Hiring in India only. And they'll connect Email, Calendar and the WhatsApp Business API.</p>
+        </div>
+
+        <div class="cs-note">
+          <b>What I'd validate first</b>
+          <p>Shadow three recruiters for a day and count how many calls ended in "not a fit" inside five minutes. Then pull the ATS and check what share of applicants ever reached a final status. Both are cheap, and both can kill the premise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 02 · VISION & THE CALL (mint) ============ -->
+<section class="slide bg-mint">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">02 / 07 · Vision and the key decision</span>
+        <h2 class="slide-h">Attack the two biggest blocks, not all six</h2>
+        <p class="slide-sub">Two things done properly beats six done badly.</p>
+      </div>
+      <div class="cs-body">
+        <p><b>Vision:</b> every candidate judged on the same evidence, and every decision made in days.</p>
+        <p><b>Goal, 12 months:</b> cut application-to-interview from 14 days to under 48 hours, give every applicant a decision, and hold shortlist quality flat.</p>
+
+        <table class="ptable">
+          <thead><tr><th>The problem</th><th>Cost</th><th>What we build</th></tr></thead>
+          <tbody>
+            <tr class="hot"><td>Interview scheduling</td><td class="num">17 hrs/wk</td><td><b>Self-scheduling link</b> — the candidate books their own slot from real panel availability</td></tr>
+            <tr class="hot"><td>First screening calls</td><td class="num">11 hrs/wk</td><td><b>AI voice agent</b> — makes the first call, hands back what the candidate actually said</td></tr>
+          </tbody>
+        </table>
+
+        <p style="margin-top:var(--s5);"><b>The call that shaped the product: voice, not a text chat.</b></p>
+        <ul class="cs-list">
+          <li><b>The resume can't be trusted</b> — everyone writes them with AI now</li>
+          <li><b>Right for India</b> — people speak far more easily than they type</li>
+          <li><b>Hard to fake</b> — you can't paste ChatGPT into a live call</li>
+          <li><b>Already familiar</b> — it replaces the phone screen, not a new behaviour</li>
+        </ul>
+
+        <div class="cs-note warn">
+          <b>The honest trade-off</b>
+          <p>Voice costs roughly <b>15× more per screening than text</b>, and speech-to-text is measurably less accurate on regional Indian accents. That second one isn't a rounding error on a hiring product — so accent fairness is a launch gate, not a later fix.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 03 · MVP (board) ============ -->
+<section class="slide bg-board">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">03 / 07 · MVP</span>
+        <h2 class="slide-h">Five screens deliver both fixes</h2>
+        <p class="slide-sub">The recruiter sets up two of them once. The other two then run on their own.</p>
+      </div>
+      <div class="cs-body">
+        <table class="ptable">
+          <thead><tr><th>Feature</th><th>What it does</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr><td>Integration</td><td>ATS by API or webhook, plus Email, Calendar and WhatsApp — nothing works without it</td><td><span class="tag tag-fd">FOUNDATION</span></td></tr>
+            <tr><td>AI voice agent</td><td>One agent per role type: instructions, 5–7 questions, call length. Test on your own phone, then publish</td><td><span class="tag tag-p0">P0</span></td></tr>
+            <tr><td>Create opening</td><td>Pick source, agent, workflow and scheduling link. Candidate list with stage, status and "new today"</td><td><span class="tag tag-p0">P0</span></td></tr>
+            <tr><td>Calendar &amp; scheduling link</td><td>Self-scheduling built from real panel availability; every booked interview on one calendar</td><td><span class="tag tag-p0">P0</span></td></tr>
+            <tr><td>Workflow</td><td>Email and WhatsApp template per stage, sent automatically on status change</td><td><span class="tag tag-p1">P1</span></td></tr>
+          </tbody>
+        </table>
+
+        <p style="margin-top:var(--s5);"><b>Four principles the whole product is built on:</b></p>
+        <ul class="cs-list">
+          <li><b>AI advances and ranks.</b> Only a human rejects</li>
+          <li><b>No score without evidence</b></li>
+          <li><b>Every candidate gets an answer</b></li>
+          <li><b>Every recruiter override is training data</b></li>
+        </ul>
+
+        <div class="cs-note">
+          <b>Deliberately not in v1</b>
+          <p>Sourcing. AI rejecting anyone. Fake-candidate detection. Offer and background checks. Predicting quality of hire. Replacing the ATS. Each one is a real product — none of them move the 28 hours, and the last one turns a six-week integration into a two-year migration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 04 · USER STORIES (butter) ============ -->
+<section class="slide bg-butter">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">04 / 07 · User stories</span>
+        <h2 class="slide-h">Six stories, application to booked interview</h2>
+        <p class="slide-sub">Written from the sentence a recruiter would actually say out loud.</p>
+      </div>
+
+      <div class="stories">
+        <div class="story">
+          <span class="sid">US-1 · Recruiter</span>
+          <h3>“Most of my calls die in the first five minutes”</h3>
+          <p>I want the AI to run the first screening call and hand me what the candidate actually said, so I stop spending my day discovering people aren't a fit.</p>
+          <span class="ac"><b>Key criterion:</b> a candidate can never reach Rejected without me clicking it.</span>
+        </div>
+        <div class="story">
+          <span class="sid">US-2 · Recruiter</span>
+          <h3>“I'm still writing status emails at 9pm”</h3>
+          <p>I want messages to send themselves when a candidate's status changes, so I stop writing the same note 180 times and nobody gets forgotten.</p>
+          <span class="ac"><b>Key criterion:</b> a rejection message must name the reason area — no generic template allowed.</span>
+        </div>
+        <div class="story">
+          <span class="sid">US-3 · Recruiter</span>
+          <h3>“Six emails to book one interview”</h3>
+          <p>I want the scheduling link to go out the moment a candidate is approved, so they book themselves and I never chase a slot again.</p>
+          <span class="ac"><b>Key criterion:</b> only genuinely free panel slots are ever shown.</span>
+        </div>
+        <div class="story">
+          <span class="sid">US-4 · Recruiter</span>
+          <h3>“I've lost track of who I've called”</h3>
+          <p>I want one screen showing where every candidate is and what's waiting on me today, so nobody falls through while I'm busy with another role.</p>
+          <span class="ac"><b>Key criterion:</b> anyone waiting on me over 48 hours gets flagged.</span>
+        </div>
+        <div class="story">
+          <span class="sid">US-5 · Candidate</span>
+          <h3>“I applied three weeks ago and still don't know”</h3>
+          <p>I want to know where I stand within 48 hours, and to be told why if it's a no, so I can get on with my life instead of guessing.</p>
+          <span class="ac"><b>Key criterion:</b> every message carries a route to ask for a human review.</span>
+        </div>
+        <div class="story">
+          <span class="sid">US-6 · Recruiter</span>
+          <h3>“I rebuild the whole thing every role”</h3>
+          <p>I want to reuse my agent, workflow and scheduling setup on a new opening, so launching a role takes ten minutes instead of half a day.</p>
+          <span class="ac"><b>Key criterion:</b> the same role next quarter asks the same questions, so rounds are comparable.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 05 · AI FEATURE DESIGN (lavender) ============ -->
+<section class="slide bg-lav" id="ai">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">05 / 07 · AI feature design</span>
+        <h2 class="slide-h">The voice screening agent</h2>
+        <p class="slide-sub">The problem isn't reading resumes faster. It's that the resume no longer tells us who is worth calling — so we create new evidence.</p>
+      </div>
+      <div class="cs-body">
+        <ol class="flow">
+          <li>Application arrives from the ATS</li>
+          <li>Recruiter selects candidates and advances them</li>
+          <li>WhatsApp and email go out — <b>an AI assistant will call you today</b></li>
+          <li>AI voice call — 7 to 9 minutes, 5 to 7 questions with follow-ups</li>
+          <li>Evidence card ready within 5 minutes</li>
+          <li>Ranked queue lands with the recruiter</li>
+          <li class="human"><b>Only a human decides from here.</b> Advance sends the booking link automatically. Reject requires a reason, which the candidate is then told.</li>
+        </ol>
+
+        <div class="pair">
+          <div class="pane">
+            <span class="pill sol">What it produces</span>
+            <ul>
+              <li>A rating per question area</li>
+              <li>At least two direct quotes behind every rating</li>
+              <li>Summary, full transcript and the recording</li>
+              <li>A ranked queue, and a clear message to the candidate either way</li>
+            </ul>
+            <span class="trade"><b>Deliberately not</b> a hire-or-reject verdict, and not one percentage score. A single number makes recruiters stop reading. Quotes make them read.</span>
+          </div>
+          <div class="pane">
+            <span class="pill prob">How we know it works</span>
+            <ul>
+              <li>Do candidates pick up and finish? Target above 65%</li>
+              <li>100 evidence cards audited weekly — does the quote really support the rating?</li>
+              <li>Recruiters re-call a sample themselves and compare — the real test</li>
+              <li>Pass rates by gender and city tier; speech-to-text error rate by accent group</li>
+            </ul>
+            <span class="trade"><b>Asymmetric by design:</b> a wrong yes costs 20 recruiter minutes. A wrong no costs a person a job. So we tune to keep more people in, not fewer.</span>
+          </div>
+        </div>
+
+        <div class="cs-note warn">
+          <b>Guardrails</b>
+          <p>Score only what the candidate <i>said</i> — never accent, tone or confidence. Name, photo, gender, age and college are never used. No quote means <b>not assessed</b>, never guessed. Consent taken before recording; data stays in India. If the model is down, candidates go to a manual queue — nobody is stranded.</p>
+        </div>
+
+        <div class="cs-note">
+          <b>The metric that surprised people</b>
+          <p>If the recruiter override rate drops <b>below 5%</b>, that's an alert, not a win. It means recruiters have stopped reading the evidence and started rubber-stamping the machine — which is exactly the failure this design exists to prevent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 06 · PROTOTYPE (plum) ============ -->
+<section class="slide dark bg-plum" id="prototype">
+  <div class="wrap">
+    <div class="cs reveal" style="text-align:center;">
+      <div class="slide-head" style="display:inline-block;">
+        <span class="slide-kicker" style="justify-content:center;">06 / 07 · Playable</span>
+        <h2 class="slide-h">Try the prototype</h2>
+        <p class="slide-sub" style="margin-left:auto;margin-right:auto;">The recruiter console, the evidence card, and the signed links the hiring manager and candidate actually see.</p>
+      </div>
+
+      <div class="proto-stage">
+        <a class="proto-preview" href="qhire-prototype-standalone.html" target="_blank" rel="noopener" aria-label="Open the Qhire prototype in a new tab">
+          <div class="qp-screen" aria-hidden="true">
+            <div class="qp-side">
+              <div class="qp-brand"><span class="qp-blob"></span><b>Qhire</b></div>
+              <div class="qp-nav on"></div><div class="qp-nav a"></div><div class="qp-nav b"></div><div class="qp-nav c"></div><div class="qp-nav b"></div>
+            </div>
+            <div class="qp-main">
+              <div class="qp-top"><b>Backend Engineer</b><span>Engineering · Bengaluru · HM Nisha Menon</span><span class="qp-av">SG</span></div>
+              <div class="qp-body">
+                <div class="qp-stats">
+                  <div class="qp-stat"><span>in pipeline</span><b>12</b></div>
+                  <div class="qp-stat"><span>awaiting you</span><b>4</b></div>
+                  <div class="qp-stat"><span>booked</span><b>1</b></div>
+                </div>
+                <div class="qp-card">
+                  <div class="qp-h"><b>Evidence ready</b><i>ranked by what they said, not the resume</i></div>
+                  <div class="qp-row">
+                    <span class="qp-ini">VI</span>
+                    <span class="qp-nm"><b>Vikram Iyer</b><span>Staff Engineer · Flipkart · 8 yrs</span></span>
+                    <span class="qp-tag g">evidence ready</span><span class="qp-sc">88</span>
+                  </div>
+                  <div class="qp-quote">“We were losing writes under peak load, so I moved the order service onto a sharded setup and owned the migration end to end.”</div>
+                  <div class="qp-row">
+                    <span class="qp-ini">SK</span>
+                    <span class="qp-nm"><b>Sneha Kulkarni</b><span>Backend Engineer · PhonePe · 6 yrs</span></span>
+                    <span class="qp-tag p">1 area not assessed</span><span class="qp-sc">81</span>
+                  </div>
+                  <div class="qp-row">
+                    <span class="qp-ini">MJ</span>
+                    <span class="qp-nm"><b>Meera Joshi</b><span>Backend Engineer · Groww · 4 yrs</span></span>
+                    <span class="qp-tag y">needs a human</span><span class="qp-sc">72</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pp-overlay">
+            <span class="pp-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="pp-btn">Let's see the prototype</span>
+          </div>
+        </a>
+      </div>
+
+      <p class="proto-cap">Opens in a new tab. Every state is real — <b>not reachable</b>, <b>no phone number</b>, <b>withdrawn</b> and <b>noisy line</b> are all in there, because those are the cases a demo usually hides.</p>
+
+      <div class="loop">
+        <div class="step-c"><span>STEP 01</span><p>Open the Backend Engineer opening, select the new candidates and send them to the AI call.</p></div>
+        <div class="step-c"><span>STEP 02</span><p>Watch a call run, then open the evidence card — every rating carries the quote behind it.</p></div>
+        <div class="step-c"><span>STEP 03</span><p>Try to reject someone without a reason. You can't. Then override a rating and see it logged.</p></div>
+        <div class="step-c"><span>STEP 04</span><p>Advance a candidate, approve as the hiring manager, and book a slot as the candidate.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 07 · METRICS & ROLLOUT (blush) ============ -->
+<section class="slide bg-blush">
+  <div class="wrap">
+    <div class="cs reveal">
+      <div class="slide-head">
+        <span class="slide-kicker">07 / 07 · Success metrics</span>
+        <h2 class="slide-h">About 10 hours back per recruiter, every week</h2>
+        <p class="slide-sub">Targets I'd hold the launch to — not results.</p>
+      </div>
+      <div class="cs-body">
+        <div class="mset">
+          <div class="mg"><h4>Is it working?</h4><ul>
+            <li>Call completion above <b>65%</b></li>
+            <li>Self-scheduled interviews above <b>80%</b></li>
+            <li>Candidates updated in 48 hrs: <b>100%</b></li>
+            <li>Review time per candidate under <b>5 min</b></li>
+          </ul></div>
+          <div class="mg"><h4>Is it worth paying for?</h4><ul>
+            <li>Time to fill <b>45 → 30 days</b></li>
+            <li><b>~10 hrs</b> returned per recruiter weekly</li>
+            <li>Roles per recruiter <b>25 → 35</b></li>
+            <li>Cost per hire down <b>20–25%</b></li>
+          </ul></div>
+          <div class="mg"><h4>Must not get worse</h4><ul>
+            <li>Pass-rate fairness ratio above <b>0.8</b></li>
+            <li>No accent gap in transcription error</li>
+            <li>Override rate <b>10–25%</b> — below 5% raises an alert</li>
+            <li>Cost per call inside the cap</li>
+          </ul></div>
+        </div>
+
+        <table class="ba">
+          <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+          <tbody>
+            <tr><td>Recruiter</td><td>28 of 45 hours on calls and coordination</td><td class="aft">~10 hours back weekly, spent on judgment</td></tr>
+            <tr><td>Candidate</td><td>Applied, heard nothing for weeks</td><td class="aft">Knows in 48 hours, books their own slot</td></tr>
+            <tr><td>Company</td><td>45 days to fill a role</td><td class="aft">~30 days — 15 days recovered, 1,200 times a year</td></tr>
+          </tbody>
+        </table>
+
+        <div class="cs-note">
+          <b>The business case</b>
+          <p>Roughly <b>₹55 lakh of recruiter capacity returned each year</b> across 30 recruiters, against ₹9–12 lakh of AI calling cost. Built on 1,200 hires, 5 screening calls per hire, 40 minutes per call and ₹520 per recruiter hour — every one of which I'd replace with the customer's real numbers in week one.</p>
+        </div>
+
+        <p style="margin-top:var(--s5);"><b>Where I'd stop and rethink:</b></p>
+        <ul class="nlist">
+          <li>If shortlist acceptance hasn't improved after three months and the override rate sits above 40%, the <i>questions</i> are wrong, not the model.</li>
+          <li>That's the cheaper fix — improve how recruiters write questions before putting more engineering into the model.</li>
+        </ul>
+
+        <p style="margin-top:var(--s5);"><b>Open questions still on the wall:</b></p>
+        <ul class="oq">
+          <li>Does the 65% completion target hold outside metros, on patchier networks?</li>
+          <li>Who owns the evidence card when a candidate disputes it — recruiter, or TA admin?</li>
+          <li>How do we keep the override rate honest without turning it into a target recruiters game?</li>
+          <li>At what point does a candidate deserve a human call rather than a better rejection message?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSE (charcoal) ============ -->
+<section class="slide dark bg-ink" style="padding:var(--s8) 0;">
+  <div class="wrap" style="text-align:center;">
+    <p class="cs-lead reveal" style="margin:0 auto;max-width:40ch;">Want to go deeper, or talk through the calls?</p>
+    <div class="flex reveal" style="justify-content:center;margin-top:var(--s5);">
+      <a class="btn btn-primary" href="qhire-prototype-standalone.html" target="_blank" rel="noopener">Open the prototype ↗</a>
+      <a class="btn btn-secondary" href="contact.html">Get in touch</a>
+      <a class="btn btn-ghost" href="portfolio.html">← All case studies</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="f-logo" href="index.html">shyam.</a>
+    <div class="f-links">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="resume.html">Resume</a>
+      <a href="ai.html">AI</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <span class="spec">© 2026 SHYAM GOLE · BUILT ON A MESSY DESK</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
